@@ -31,16 +31,16 @@ export default function Home() {
         <main className="container mx-auto px-4 sm:px-6 lg:px-8">
           <section
             id="hero"
-            className="relative flex flex-col items-center justify-center text-center py-20 lg:py-32"
+            className="relative flex flex-col items-center justify-center text-center py-24 lg:py-40"
           >
             <div className="z-10 w-full max-w-3xl mx-auto">
               <h1 className="text-4xl md:text-5xl font-bold font-headline text-slate-50 tracking-tight">
                 Evidence backed clinical answers.
               </h1>
-              <p className="mt-4 text-lg text-slate-200 max-w-2xl mx-auto">
+              <p className="mt-6 text-lg text-slate-200 max-w-2xl mx-auto">
                 Hey Physis delivers concise, evidence-based answers drawn from peer-reviewed medical research. Ask a question and get focused, sourced responses.
               </p>
-              <div className="mt-8">
+              <div className="mt-12">
                 <ChatInterface />
               </div>
             </div>
