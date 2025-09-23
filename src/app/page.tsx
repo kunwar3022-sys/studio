@@ -49,7 +49,7 @@ export default function Home() {
     if (chatContainerRef.current) {
       chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isThinking]);
 
   const features = [
     {
@@ -171,12 +171,12 @@ export default function Home() {
         </>
       ) : (
         <main className="flex-1 flex flex-col bg-slate-900 text-slate-200">
-           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
-              <Button variant="ghost" onClick={handleGoBack} className="mb-4 text-slate-200 hover:bg-slate-800 hover:text-white">
-                <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
-              </Button>
-            </div>
-          <div ref={chatContainerRef} className="flex-1 overflow-y-auto pb-24">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
+            <Button variant="ghost" onClick={handleGoBack} className="mb-4 text-slate-200 hover:bg-slate-800 hover:text-white">
+              <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
+            </Button>
+          </div>
+          <div ref={chatContainerRef} className="flex-1 overflow-y-auto">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-8">
               {messages.map((message) => (
                 <div
@@ -234,6 +234,7 @@ export default function Home() {
                   </div>
                 </div>
               )}
+              <div className="h-24" /> {/* Spacer for the fixed input */}
             </div>
           </div>
           <div className="fixed bottom-0 left-0 right-0 bg-slate-900/80 backdrop-blur-sm">
