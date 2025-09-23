@@ -37,8 +37,9 @@ export async function askQuestion(question: string): Promise<{ answer: string; s
     }
 
     const answer = await response.text();
-    const sources: string[] = []; // Placeholder for sources if webhook provides them in future
+    const sources: string[] = []; // The webhook returns text, so sources are empty.
 
+    // If the user is logged in, save the chat to the database.
     if (user) {
       const { error } = await supabase
         .from('chats')
@@ -48,8 +49,8 @@ export async function askQuestion(question: string): Promise<{ answer: string; s
 
       if (error) {
         console.error('Error saving chat to database:', error);
-        // We can decide if we want to throw an error here or just log it
-        // For now, we'll just log it and still return the answer to the user
+        // We won't throw an error to the user, but we'll log it.
+        // The user should still get their answer.
       }
     }
     
