@@ -1,30 +1,35 @@
 'use server';
 
-import { getIndexedResearch } from '@/ai/flows/research-indexing-tool';
 import { createClient } from '@/lib/supabase/server'; 
 import { cookies } from 'next/headers';
 
-const WEBHOOK_URL = 'https://heyphysis.app.n8n.cloud/webhook-test/f918c1e1-9bac-46e5-8b15-2619e1cadfa1';
+const WEBHOOK_URL = 'https://heyphysis.app.n8n.cloud/webhook-test/Chat';
 
 export async function askQuestion(question: string): Promise<{ answer: string; sources: string[] }> {
   try {
-    const researchResult = await getIndexedResearch({
-      question,
-      indexedDocuments: 'A collection of peer-reviewed medical research papers and clinical studies.',
+    // Send the question to the n8n webhook
+    const response = await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ question }),
     });
 
-    if (!researchResult || !researchResult.answer || researchResult.answer.includes("couldn't find")) {
-      return {
-        answer: "I couldn’t find a clear answer in the indexed documents — please consult a clinician or provide a more specific question.",
-        sources: [],
-      };
+    if (!response.ok) {
+      throw new Error(`Webhook response was not ok: ${response.statusText}`);
     }
 
-    const { answer, sources } = researchResult;
-    
+    const result = await response.json();
+
+    const answer = result.answer || "I couldn't find an answer.";
+    const sources = result.sources || [];
+
+    // Save chat to Supabase for logged-in users
     const cookieStore = cookies();
     const supabase = createClient(cookieStore);
     const { data: { user } } = await supabase.auth.getUser();
+
     if (user) {
       const { error } = await supabase.from('chats').insert({
         user_id: user.id,
@@ -32,14 +37,10 @@ export async function askQuestion(question: string): Promise<{ answer: string; s
         answer,
         sources,
       });
-      if (error) console.error('Supabase insert error:', error);
+      if (error) {
+        console.error('Supabase insert error:', error);
+      }
     }
-    
-    fetch(WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question, answer, sources }),
-    }).catch(console.error);
 
     return { answer, sources };
 

@@ -40,7 +40,7 @@ export default function Home() {
               <p className="mt-6 text-lg text-slate-200 max-w-2xl mx-auto">
                 Hey Physis delivers concise, evidence-based answers drawn from peer-reviewed medical research. Ask a question and get focused, sourced responses.
               </p>
-              <div className="mt-12">
+              <div className="mt-12 w-full">
                 <ChatInterface />
               </div>
             </div>
