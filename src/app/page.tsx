@@ -89,7 +89,7 @@ export default function Home() {
       </div>
       
       {messages.length > 0 && (
-        <div className="w-full bg-slate-900 text-slate-200 py-12">
+        <div className="w-full bg-black text-white py-12">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
             <div className="space-y-6">
               {messages.map((message) => (
