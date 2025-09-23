@@ -14,6 +14,8 @@ export async function askQuestion(question: string): Promise<{ answer: string; s
 
     if (!response.ok) {
       console.error('Webhook response error:', response.status, response.statusText);
+      const errorBody = await response.text();
+      console.error('Error body:', errorBody);
       throw new Error(`Webhook response was not ok: ${response.statusText}`);
     }
 
