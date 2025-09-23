@@ -36,12 +36,10 @@ export async function askQuestion(question: string): Promise<{ answer: string; s
       throw new Error(`Webhook response was not ok: ${response.statusText}`);
     }
 
-    const result = await response.json();
-
-    const answer = result.answer || "I couldn't find an answer.";
-    const sources = result.sources || [];
-
-    return { answer, sources };
+    const answer = await response.text();
+    
+    // Since the webhook provides only text, we'll return an empty array for sources.
+    return { answer, sources: [] };
 
   } catch (error) {
     console.error('Error in askQuestion server action:', error);
