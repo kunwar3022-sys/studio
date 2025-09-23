@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, FormEvent } from "react";
-import { Send, Paperclip, Sparkles } from "lucide-react";
+import { Send } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
@@ -28,30 +28,25 @@ export default function ChatInterface({ isEnabled }: ChatInterfaceProps) {
 
   return (
     <div className="bg-[#212121] rounded-2xl w-full p-4 shadow-2xl border border-white/10">
-      <form onSubmit={handleSubmit} className="flex flex-col">
+      <form onSubmit={handleSubmit} className="relative">
         <Textarea
           ref={textareaRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={isEnabled ? "Ask a clinical question or paste a study excerpt…" : "API key required to chat"}
-          className="flex-1 bg-transparent border-none text-base text-white placeholder-gray-400 focus:ring-0 resize-none overflow-hidden"
+          placeholder={isEnabled ? "Ask a clinical question..." : "Chat is disabled"}
+          className="w-full bg-transparent border-none text-base text-white placeholder-gray-400 focus:ring-0 resize-none overflow-hidden pr-12"
           disabled={isThinking || !isEnabled}
           rows={1}
         />
-        <div className="flex justify-between items-center mt-2">
-          <div className="flex gap-2">
-            <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white">
-              <Paperclip className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white">
-              <Sparkles className="h-5 w-5" />
-            </Button>
-          </div>
-          <Button type="submit" size="icon" disabled={isThinking || !input.trim() || !isEnabled} className="bg-primary hover:bg-primary/90 text-white rounded-full">
-            <Send className="h-4 w-4" />
-            <span className="sr-only">Send</span>
-          </Button>
-        </div>
+        <Button
+          type="submit"
+          size="icon"
+          disabled={isThinking || !input.trim() || !isEnabled}
+          className="absolute bottom-1 right-1 bg-primary hover:bg-primary/90 text-white rounded-full h-8 w-8"
+        >
+          <Send className="h-4 w-4" />
+          <span className="sr-only">Send</span>
+        </Button>
       </form>
     </div>
   );
