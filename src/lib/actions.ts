@@ -1,15 +1,32 @@
 'use server';
 
+import { cookies } from 'next/headers';
+import { createClient } from '@/lib/supabase/server';
+import { v4 as uuidv4 } from 'uuid';
+
 const WEBHOOK_URL = 'https://heyphysis.app.n8n.cloud/webhook/Chat';
 
 export async function askQuestion(question: string): Promise<{ answer: string; sources: string[] }> {
+  const cookieStore = cookies();
+  const supabase = createClient(cookieStore);
+  
+  let sessionId: string;
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (user) {
+    sessionId = user.id;
+  } else {
+    sessionId = uuidv4();
+  }
+
   try {
     const response = await fetch(WEBHOOK_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, sessionId }),
     });
 
     if (!response.ok) {
