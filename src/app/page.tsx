@@ -2,7 +2,6 @@ import { CheckCircle2 } from 'lucide-react';
 import ChatInterface from '@/components/chat-interface';
 import { AppHeader } from '@/components/header';
 import { AppFooter } from '@/components/footer';
-import { Card, CardContent } from '@/components/ui/card';
 import Wave from '@/components/wave';
 
 export default function Home() {
@@ -49,13 +48,13 @@ export default function Home() {
           </section>
 
           <section id="features">
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-8 text-center">
               {features.map((feature, index) => (
-                 <Card key={index} className="p-6 bg-card flex flex-col items-center text-center">
+                 <div key={index} className="flex flex-col items-center">
                     <CheckCircle2 className="h-8 w-8 text-primary mb-4" />
                     <p className="font-semibold">{feature.split(':')[0]}</p>
                     <p className="text-sm text-muted-foreground">{feature.split(':')[1]}</p>
-                 </Card>
+                 </div>
               ))}
             </div>
           </section>
