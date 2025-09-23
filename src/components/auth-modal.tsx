@@ -10,23 +10,22 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { LogIn } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-// Placeholder for Supabase sign-in logic
 async function handleSignIn() {
-  // const supabase = createClient(); // from '@lib/supabase/client'
-  // const { error } = await supabase.auth.signInWithOAuth({
-  //   provider: 'google', // or 'email', etc.
-  //   options: {
-  //     redirectTo: `${location.origin}/auth/callback`,
-  //   },
-  // });
-  // if (error) console.log('Sign in error:', error.message);
-  alert("Placeholder for Sign-In functionality.");
+  const supabase = createClient();
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${location.origin}/auth/callback`,
+    },
+  });
+  if (error) console.log('Sign in error:', error.message);
 }
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
@@ -44,7 +43,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
             className="w-full"
             onClick={handleSignIn}
           >
-            <LogIn className="mr-2 h-4 w-4" /> Sign In & Continue
+            <LogIn className="mr-2 h-4 w-4" /> Sign In with Google
           </Button>
         </div>
         <DialogFooter>
