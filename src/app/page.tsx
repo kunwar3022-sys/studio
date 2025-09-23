@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, FormEvent, useEffect } from 'react';
+import { useState, FormEvent, useEffect, useRef } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { Zap, FileText, Stethoscope, User as UserIcon, Loader2, ArrowLeft } from 'lucide-react';
 import ChatInput from '@/components/chat-interface';
@@ -23,6 +23,7 @@ export default function Home() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const supabase = createClient();
+  const chatContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const getSession = async () => {
@@ -43,6 +44,12 @@ export default function Home() {
       authListener.subscription.unsubscribe();
     };
   }, [supabase.auth]);
+  
+  useEffect(() => {
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
+  }, [messages]);
 
   const features = [
     {
@@ -169,7 +176,7 @@ export default function Home() {
                 <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
               </Button>
             </div>
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+          <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-6">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-8 pb-24">
               {messages.map((message) => (
                 <div
