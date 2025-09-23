@@ -3,12 +3,22 @@ import ChatInterface from '@/components/chat-interface';
 import { AppHeader } from '@/components/header';
 import { AppFooter } from '@/components/footer';
 import Wave from '@/components/wave';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function Home() {
   const features = [
-    'Grounded in research: Answers reference original papers.',
-    'Fast & focused: Short, clinically relevant replies.',
-    'Built for clinicians: Clear language for practical use.',
+    {
+      title: 'Grounded in research',
+      description: 'Answers reference original papers.',
+    },
+    {
+      title: 'Fast & focused',
+      description: 'Short, clinically relevant replies.',
+    },
+    {
+      title: 'Built for clinicians',
+      description: 'Clear language for practical use.',
+    },
   ];
 
   return (
@@ -48,13 +58,20 @@ export default function Home() {
           </section>
 
           <section id="features">
-            <div className="grid md:grid-cols-3 gap-8 text-center">
+            <div className="grid md:grid-cols-3 gap-8 text-left">
               {features.map((feature, index) => (
-                 <div key={index} className="flex flex-col items-center">
-                    <CheckCircle2 className="h-8 w-8 text-primary mb-4" />
-                    <p className="font-semibold text-slate-100">{feature.split(':')[0]}</p>
-                    <p className="text-sm text-slate-300">{feature.split(':')[1]}</p>
-                 </div>
+                <Card
+                  key={index}
+                  className="bg-slate-800 border-slate-700 hover:bg-slate-700 hover:shadow-xl transition-all duration-300"
+                >
+                  <CardHeader className="flex flex-row items-center gap-4">
+                    <CheckCircle2 className="h-8 w-8 text-primary flex-shrink-0" />
+                    <CardTitle className="text-slate-100 text-lg">{feature.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-slate-300">{feature.description}</p>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           </section>
