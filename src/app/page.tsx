@@ -176,8 +176,8 @@ export default function Home() {
                 <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
               </Button>
             </div>
-          <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4 sm:p-6">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-8 pb-24">
+          <div ref={chatContainerRef} className="flex-1 overflow-y-auto pb-24">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-8">
               {messages.map((message) => (
                 <div
                   key={message.id}
