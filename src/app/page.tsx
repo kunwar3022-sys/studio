@@ -38,7 +38,7 @@ export default function Home() {
         </main>
       </div>
       
-      <div className="w-full bg-[#003049] text-slate-200 py-16 md:py-24">
+      <div className="w-full bg-slate-900 text-slate-200 py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-24">
           <section id="what-to-expect" className="text-center">
             <h2 className="text-3xl font-bold font-headline text-slate-50">What to expect</h2>
