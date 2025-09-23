@@ -1,9 +1,10 @@
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, AlertTriangle } from 'lucide-react';
 import ChatInterface from '@/components/chat-interface';
 import { AppHeader } from '@/components/header';
 import { AppFooter } from '@/components/footer';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Wave from '@/components/wave';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function Home() {
   const features = [
@@ -11,6 +12,8 @@ export default function Home() {
     'Fast & focused: Short, clinically relevant replies.',
     'Built for clinicians: Clear language for practical use.',
   ];
+
+  const hasApiKey = !!process.env.GEMINI_API_KEY;
 
   return (
     <div className="flex flex-col min-h-screen bg-[#003049] text-foreground">
@@ -26,7 +29,40 @@ export default function Home() {
                 Evidence backed clinical answers.
               </h1>
               <div className="mt-8">
-                <ChatInterface />
+                {!hasApiKey ? (
+                  <Alert variant="destructive" className="text-left bg-card border-destructive/50 text-foreground">
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTitle>Gemini API Key Missing</AlertTitle>
+                    <AlertDescription className="text-muted-foreground">
+                      <p className="mb-2">
+                        This application requires a Gemini API key to function.
+                      </p>
+                      <ol className="list-decimal list-inside space-y-2">
+                        <li>
+                          Get your key from{' '}
+                          <a
+                            href="https://aistudio.google.com/app/apikey"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary underline"
+                          >
+                            Google AI Studio
+                          </a>
+                          .
+                        </li>
+                        <li>
+                          Create a new file named <code className="bg-muted px-1 py-0.5 rounded text-sm">.env</code> in the root of the project.
+                        </li>
+                        <li>
+                          Add the following line to the <code className="bg-muted px-1 py-0.5 rounded text-sm">.env</code> file:
+                          <pre className="mt-1 p-2 bg-muted rounded text-sm">GEMINI_API_KEY=YOUR_API_KEY_HERE</pre>
+                        </li>
+                        <li>Restart the application.</li>
+                      </ol>
+                    </AlertDescription>
+                  </Alert>
+                ) : null}
+                <ChatInterface isEnabled={hasApiKey} />
               </div>
             </div>
             <div className="absolute bottom-0 left-0 w-full h-32 overflow-hidden">

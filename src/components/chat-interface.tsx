@@ -15,7 +15,11 @@ import { Skeleton } from "./ui/skeleton";
 
 const DEMO_LIMIT = 1;
 
-export default function ChatInterface() {
+interface ChatInterfaceProps {
+  isEnabled: boolean;
+}
+
+export default function ChatInterface({ isEnabled }: ChatInterfaceProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isThinking, setIsThinking] = useState(false);
@@ -37,7 +41,7 @@ export default function ChatInterface() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim() || !isEnabled) return;
 
     if (!user && demoCount >= DEMO_LIMIT) {
       setIsAuthModalOpen(true);
@@ -105,7 +109,7 @@ export default function ChatInterface() {
           >
             {messages.length === 0 && !isThinking && (
               <div className="flex h-full items-center justify-center text-muted-foreground">
-                <p>Ask a clinical question to get started.</p>
+                <p>{ isEnabled ? "Ask a clinical question to get started." : "Please provide an API key to enable chat." }</p>
               </div>
             )}
             {messages.map((msg, index) => (
@@ -175,11 +179,11 @@ export default function ChatInterface() {
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a clinical question or paste a study excerpt…"
+              placeholder={isEnabled ? "Ask a clinical question or paste a study excerpt…" : "API key required to chat"}
               className="flex-1 text-base"
-              disabled={isThinking}
+              disabled={isThinking || !isEnabled}
             />
-            <Button type="submit" size="icon" disabled={isThinking || !input.trim()}>
+            <Button type="submit" size="icon" disabled={isThinking || !input.trim() || !isEnabled}>
               <Send className="h-4 w-4" />
               <span className="sr-only">Send</span>
             </Button>
