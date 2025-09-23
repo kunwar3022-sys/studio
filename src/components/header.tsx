@@ -23,6 +23,17 @@ export function AppHeader() {
       setUser(data.user);
     };
     getUser();
+    
+    const { data: authListener } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setUser(session?.user ?? null);
+      }
+    );
+
+    return () => {
+      authListener.subscription.unsubscribe();
+    };
+
   }, [supabase.auth]);
 
 
@@ -51,23 +62,23 @@ export function AppHeader() {
 
   return (
     <>
-      <header className="z-20 w-full bg-background border-b">
+      <header className="z-20 w-full bg-[#003049] border-b border-slate-800">
         <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <Logo className="text-xl" />
+            <Logo className="text-xl text-slate-50" />
             {user ? (
               <div className="flex items-center space-x-4">
-                <span className="text-sm text-muted-foreground hidden sm:inline">Welcome, {user.email}</span>
-                <Button variant="ghost" onClick={handleSignOut}>
+                <span className="text-sm text-slate-300 hidden sm:inline">Welcome, {user.email}</span>
+                <Button variant="ghost" onClick={handleSignOut} className="text-slate-200 hover:text-white hover:bg-slate-700">
                   <LogOut className="mr-2 h-4 w-4" /> Sign Out
                 </Button>
               </div>
             ) : (
               <div className="space-x-2">
-                <Button variant="ghost" onClick={() => openAuthModal('signin')}>
+                <Button variant="ghost" onClick={() => openAuthModal('signin')} className="text-slate-200 hover:text-white hover:bg-slate-700">
                   Sign In
                 </Button>
-                <Button onClick={() => openAuthModal('signup')}>
+                <Button onClick={() => openAuthModal('signup')} className="bg-sky-500 hover:bg-sky-600 text-white">
                   Get Started
                 </Button>
               </div>
@@ -83,3 +94,5 @@ export function AppHeader() {
     </>
   );
 }
+
+    

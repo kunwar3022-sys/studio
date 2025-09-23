@@ -32,14 +32,14 @@ export default function ChatInput({ onSubmit, isThinking }: ChatInputProps) {
   };
 
   return (
-    <div className="bg-card rounded-2xl w-full p-2 shadow-lg border">
+    <div className="bg-neutral-800 rounded-2xl w-full p-2 shadow-lg border border-neutral-700">
       <form onSubmit={handleSubmit} className="relative flex items-center">
         <Textarea
           ref={textareaRef}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask a clinical question..."
-          className="w-full bg-transparent border-none text-base text-foreground placeholder-muted-foreground focus:ring-0 resize-none overflow-y-auto pr-14 pl-4 py-3"
+          className="w-full bg-transparent border-none text-base text-neutral-100 placeholder-neutral-400 focus:ring-0 resize-none overflow-y-auto pr-14 pl-4 py-3"
           disabled={isThinking}
           rows={1}
           onKeyDown={(e) => {
@@ -62,3 +62,5 @@ export default function ChatInput({ onSubmit, isThinking }: ChatInputProps) {
     </div>
   );
 }
+
+    

@@ -1,8 +1,9 @@
 
 'use client';
 
-import { useState, FormEvent } from 'react';
-import { Zap, FileText, Stethoscope, User, Loader2 } from 'lucide-react';
+import { useState, FormEvent, useEffect } from 'react';
+import type { User } from '@supabase/supabase-js';
+import { Zap, FileText, Stethoscope, User as UserIcon, Loader2, ArrowLeft } from 'lucide-react';
 import ChatInput from '@/components/chat-interface';
 import { AppHeader } from '@/components/header';
 import { AppFooter } from '@/components/footer';
@@ -11,10 +12,24 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Message } from '@/lib/types';
 import { askQuestion } from '@/lib/actions';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import AuthModal from '@/components/auth-modal';
+import { createClient } from '@/lib/supabase/client';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isThinking, setIsThinking] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const supabase = createClient();
+
+  useEffect(() => {
+    const getUser = async () => {
+      const { data } = await supabase.auth.getUser();
+      setUser(data.user);
+    };
+    getUser();
+  }, [supabase.auth]);
 
   const features = [
     {
@@ -36,6 +51,11 @@ export default function Home() {
 
   const handleSubmit = async (input: string) => {
     if (!input.trim()) return;
+
+    if (!user) {
+      setIsAuthModalOpen(true);
+      return;
+    }
 
     const userMessage: Message = { id: Date.now().toString(), type: 'user', text: input };
     setMessages((prev) => [...prev, userMessage]);
@@ -60,6 +80,10 @@ export default function Home() {
     } finally {
       setIsThinking(false);
     }
+  };
+  
+  const handleGoBack = () => {
+    setMessages([]);
   };
 
   return (
@@ -126,7 +150,12 @@ export default function Home() {
           <AppFooter />
         </>
       ) : (
-        <main className="flex-1 flex flex-col">
+        <main className="flex-1 flex flex-col bg-black text-white">
+           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
+              <Button variant="ghost" onClick={handleGoBack} className="mb-4">
+                <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
+              </Button>
+            </div>
           <div className="flex-1 overflow-y-auto p-4 sm:p-6">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-8 pb-24">
               {messages.map((message) => (
@@ -170,7 +199,7 @@ export default function Home() {
                   </div>
                   {message.type === 'user' && (
                     <div className="flex-shrink-0 h-10 w-10 rounded-full bg-muted flex items-center justify-center">
-                      <User className="h-5 w-5 text-muted-foreground" />
+                      <UserIcon className="h-5 w-5 text-muted-foreground" />
                     </div>
                   )}
                 </div>
@@ -187,13 +216,20 @@ export default function Home() {
               )}
             </div>
           </div>
-          <div className="fixed bottom-0 left-0 right-0 bg-background/80 backdrop-blur-sm">
+          <div className="fixed bottom-0 left-0 right-0 bg-black/80 backdrop-blur-sm">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
               <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
             </div>
           </div>
         </main>
       )}
+       <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        defaultTab="signin"
+      />
     </div>
   );
 }
+
+    
