@@ -98,12 +98,11 @@ export default function AuthModal({
         description: "You are now signed in.",
       });
       onClose();
-      window.location.reload();
     }
   };
 
   const handleSignUp = async (values: z.infer<typeof signUpSchema>) => {
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
     });
@@ -113,10 +112,10 @@ export default function AuthModal({
         description: error.message,
         variant: "destructive",
       });
-    } else {
+    } else if (data.user) {
       toast({
         title: "Success",
-        description: "Your account has been created successfully.",
+        description: "Account created. Please check your email to verify your account.",
       });
       onClose();
     }

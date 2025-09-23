@@ -14,19 +14,22 @@ export function AppHeader() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<'signin' | 'signup'>('signin');
   const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
   const supabase = createClient();
   const { toast } = useToast();
 
   useEffect(() => {
-    const getUser = async () => {
-      const { data } = await supabase.auth.getUser();
-      setUser(data.user);
+    const getSession = async () => {
+      const { data } = await supabase.auth.getSession();
+      setUser(data.session?.user ?? null);
+      setLoading(false);
     };
-    getUser();
+    getSession();
     
     const { data: authListener } = supabase.auth.onAuthStateChange(
       (event, session) => {
         setUser(session?.user ?? null);
+        setLoading(false);
       }
     );
 
@@ -56,9 +59,36 @@ export function AppHeader() {
         description: "You have been signed out.",
       });
       setUser(null);
-      window.location.reload();
     }
   };
+
+  const renderAuthButtons = () => {
+    if (loading) {
+      return <div className="h-10 w-[205px]"></div>; // Placeholder to prevent layout shift
+    }
+
+    if (user) {
+      return (
+        <div className="flex items-center space-x-4">
+          <span className="text-sm text-slate-300 hidden sm:inline">Welcome, {user.email}</span>
+          <Button variant="ghost" onClick={handleSignOut} className="text-slate-200 hover:text-white hover:bg-slate-700">
+            <LogOut className="mr-2 h-4 w-4" /> Sign Out
+          </Button>
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-x-2">
+        <Button variant="ghost" onClick={() => openAuthModal('signin')} className="text-slate-200 hover:text-white hover:bg-slate-700">
+          Sign In
+        </Button>
+        <Button onClick={() => openAuthModal('signup')} className="bg-sky-500 hover:bg-sky-600 text-white">
+          Get Started
+        </Button>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -66,23 +96,7 @@ export function AppHeader() {
         <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
             <Logo className="text-xl text-slate-50" />
-            {user ? (
-              <div className="flex items-center space-x-4">
-                <span className="text-sm text-slate-300 hidden sm:inline">Welcome, {user.email}</span>
-                <Button variant="ghost" onClick={handleSignOut} className="text-slate-200 hover:text-white hover:bg-slate-700">
-                  <LogOut className="mr-2 h-4 w-4" /> Sign Out
-                </Button>
-              </div>
-            ) : (
-              <div className="space-x-2">
-                <Button variant="ghost" onClick={() => openAuthModal('signin')} className="text-slate-200 hover:text-white hover:bg-slate-700">
-                  Sign In
-                </Button>
-                <Button onClick={() => openAuthModal('signup')} className="bg-sky-500 hover:bg-sky-600 text-white">
-                  Get Started
-                </Button>
-              </div>
-            )}
+            {renderAuthButtons()}
           </div>
         </nav>
       </header>

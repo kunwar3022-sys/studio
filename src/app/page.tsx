@@ -21,14 +21,27 @@ export default function Home() {
   const [isThinking, setIsThinking] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
   const supabase = createClient();
 
   useEffect(() => {
-    const getUser = async () => {
-      const { data } = await supabase.auth.getUser();
-      setUser(data.user);
+    const getSession = async () => {
+      const { data } = await supabase.auth.getSession();
+      setUser(data.session?.user ?? null);
+      setLoading(false);
     };
-    getUser();
+    getSession();
+
+    const { data: authListener } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setUser(session?.user ?? null);
+        setLoading(false);
+      }
+    );
+
+    return () => {
+      authListener.subscription.unsubscribe();
+    };
   }, [supabase.auth]);
 
   const features = [
@@ -50,7 +63,7 @@ export default function Home() {
   ];
 
   const handleSubmit = async (input: string) => {
-    if (!input.trim()) return;
+    if (!input.trim() || loading) return;
 
     if (!user) {
       setIsAuthModalOpen(true);
@@ -152,7 +165,7 @@ export default function Home() {
       ) : (
         <main className="flex-1 flex flex-col bg-black text-white">
            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
-              <Button variant="ghost" onClick={handleGoBack} className="mb-4">
+              <Button variant="ghost" onClick={handleGoBack} className="mb-4 text-white hover:bg-slate-800 hover:text-white">
                 <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
               </Button>
             </div>
