@@ -90,8 +90,7 @@ export default function AuthModal({
     } else {
       toast({
         title: "Success",
-        description:
-          "Account created successfully. Please check your email to verify your account before signing in.",
+        description: "Your account has been created successfully.",
       });
       onClose();
     }
