@@ -65,7 +65,7 @@ export default function Home() {
               {features.map((feature, index) => (
                 <Card
                   key={index}
-                  className="bg-slate-800 border-slate-700 hover:bg-slate-700 hover:shadow-2xl transition-all duration-300 text-center"
+                  className="bg-slate-800 border-slate-700 hover:bg-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 text-center"
                 >
                   <CardHeader className="items-center">
                     <div className="p-4 bg-slate-700/50 rounded-lg mb-4">
