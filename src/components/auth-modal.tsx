@@ -1,56 +1,183 @@
 "use client";
 
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
 } from "@/components/ui/dialog";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { LogIn } from "lucide-react";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
 import { createClient } from "@/lib/supabase/client";
+import { LogIn, UserPlus } from "lucide-react";
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
+  defaultTab?: "signin" | "signup";
 }
 
-async function handleSignIn() {
+const formSchema = z.object({
+  email: z.string().email({ message: "Invalid email address." }),
+  password: z
+    .string()
+    .min(6, { message: "Password must be at least 6 characters." }),
+});
+
+export default function AuthModal({
+  isOpen,
+  onClose,
+  defaultTab = "signin",
+}: AuthModalProps) {
+  const [activeTab, setActiveTab] = useState(defaultTab);
+  const { toast } = useToast();
   const supabase = createClient();
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-      redirectTo: `${location.origin}/auth/callback`,
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      password: "",
     },
   });
-  if (error) console.log('Sign in error:', error.message);
-}
 
-export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
+  const handleSignIn = async (values: z.infer<typeof formSchema>) => {
+    const { error } = await supabase.auth.signInWithPassword(values);
+    if (error) {
+      toast({
+        title: "Sign-in Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Success",
+        description: "You are now signed in.",
+      });
+      onClose();
+      window.location.reload();
+    }
+  };
+
+  const handleSignUp = async (values: z.infer<typeof formSchema>) => {
+    const { error } = await supabase.auth.signUp(values);
+    if (error) {
+      toast({
+        title: "Sign-up Error",
+        description: error.message,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Success",
+        description:
+          "Account created successfully. Please check your email to verify your account before signing in.",
+      });
+      onClose();
+    }
+  };
+  
+  const onSubmit =
+    activeTab === "signin" ? handleSignIn : handleSignUp;
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle className="font-headline text-2xl">Create an account to continue</DialogTitle>
-          <DialogDescription>
-            Sign in to save your chat history and ask unlimited questions.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="py-4">
-          <Button
-            className="w-full"
-            onClick={handleSignIn}
-          >
-            <LogIn className="mr-2 h-4 w-4" /> Sign In with Google
-          </Button>
-        </div>
-        <DialogFooter>
-          <p className="text-xs text-muted-foreground text-center w-full">
-            By signing in, you agree to our terms of service.
-          </p>
-        </DialogFooter>
+        <Tabs
+          value={activeTab}
+          onValueChange={(value) => setActiveTab(value as "signin" | "signup")}
+          className="w-full"
+        >
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="signin">Sign In</TabsTrigger>
+            <TabsTrigger value="signup">Get Started</TabsTrigger>
+          </TabsList>
+          <TabsContent value="signin">
+            <DialogHeader className="mb-4">
+              <DialogTitle className="font-headline text-2xl">
+                Sign in to your account
+              </DialogTitle>
+              <DialogDescription>
+                Welcome back! Please enter your details.
+              </DialogDescription>
+            </DialogHeader>
+          </TabsContent>
+          <TabsContent value="signup">
+            <DialogHeader className="mb-4">
+              <DialogTitle className="font-headline text-2xl">
+                Create an account
+              </DialogTitle>
+              <DialogDescription>
+                Sign up to save your chat history and ask unlimited questions.
+              </DialogDescription>
+            </DialogHeader>
+          </TabsContent>
+
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="name@example.com"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Password</FormLabel>
+                    <FormControl>
+                      <Input type="password" placeholder="••••••••" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <Button type="submit" className="w-full mt-4">
+                {activeTab === 'signin' ? (
+                  <>
+                    <LogIn className="mr-2 h-4 w-4" /> Sign In
+                  </>
+                ) : (
+                  <>
+                    <UserPlus className="mr-2 h-4 w-4" /> Get Started
+                  </>
+                )}
+              </Button>
+            </form>
+          </Form>
+        </Tabs>
       </DialogContent>
     </Dialog>
   );

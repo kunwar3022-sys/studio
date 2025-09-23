@@ -7,8 +7,10 @@ import AuthModal from './auth-modal';
 
 export function AppHeader() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authModalTab, setAuthModalTab] = useState<'signin' | 'signup'>('signin');
 
-  const handleSignIn = () => {
+  const openAuthModal = (tab: 'signin' | 'signup') => {
+    setAuthModalTab(tab);
     setIsAuthModalOpen(true);
   };
 
@@ -18,13 +20,22 @@ export function AppHeader() {
         <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
             <Logo className="text-xl text-slate-50" />
-            <Button variant="ghost" onClick={handleSignIn} className="text-slate-50 hover:bg-white/10 hover:text-white">
-              Sign In
-            </Button>
+            <div className="space-x-2">
+              <Button variant="ghost" onClick={() => openAuthModal('signin')} className="text-slate-50 hover:bg-white/10 hover:text-white">
+                Sign In
+              </Button>
+              <Button onClick={() => openAuthModal('signup')} className="bg-white/10 text-white hover:bg-white/20">
+                Get Started
+              </Button>
+            </div>
           </div>
         </nav>
       </header>
-      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
+      <AuthModal 
+        isOpen={isAuthModalOpen} 
+        onClose={() => setIsAuthModalOpen(false)}
+        defaultTab={authModalTab}
+      />
     </>
   );
 }
