@@ -89,7 +89,7 @@ export default function Home() {
       </div>
       
       {messages.length > 0 && (
-        <div className="w-full bg-slate-50 py-12">
+        <div className="w-full bg-slate-900 text-slate-200 py-12">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
             <div className="space-y-6">
               {messages.map((message) => (
@@ -108,14 +108,14 @@ export default function Home() {
                     className={`p-4 rounded-xl max-w-lg shadow-md ${
                       message.type === 'user'
                         ? 'bg-primary text-primary-foreground'
-                        : 'bg-card text-card-foreground'
+                        : 'bg-slate-800 text-slate-200'
                     }`}
                   >
                     <p className="text-sm whitespace-pre-wrap">{message.text}</p>
                     {message.sources && message.sources.length > 0 && (
-                      <div className="mt-4 border-t border-border pt-2 text-xs">
-                        <h4 className="font-bold mb-2">Sources:</h4>
-                        <ul className="list-disc list-inside space-y-1">
+                      <div className="mt-4 border-t border-slate-700 pt-2 text-xs">
+                        <h4 className="font-bold mb-2 text-slate-300">Sources:</h4>
+                        <ul className="list-disc list-inside space-y-1 text-slate-400">
                           {message.sources.map((source, i) => (
                             <li key={i}>{source}</li>
                           ))}
@@ -124,8 +124,8 @@ export default function Home() {
                     )}
                   </div>
                   {message.type === 'user' && (
-                    <div className="bg-muted p-3 rounded-full">
-                      <User className="h-6 w-6 text-muted-foreground" />
+                    <div className="bg-slate-700 p-3 rounded-full">
+                      <User className="h-6 w-6 text-slate-300" />
                     </div>
                   )}
                 </div>
@@ -135,9 +135,9 @@ export default function Home() {
                   <div className="bg-primary/20 p-3 rounded-full">
                     <Bot className="h-6 w-6 text-primary" />
                   </div>
-                  <div className="p-4 rounded-xl bg-card text-card-foreground flex items-center space-x-3">
+                  <div className="p-4 rounded-xl bg-slate-800 text-slate-200 flex items-center space-x-3">
                     <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                    <span className="text-sm text-muted-foreground">Thinking...</span>
+                    <span className="text-sm text-slate-400">Thinking...</span>
                   </div>
                 </div>
               )}
