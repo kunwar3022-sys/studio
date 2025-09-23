@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import { Zap, FileText, Stethoscope, Bot, User, Loader2 } from 'lucide-react';
+import { Zap, FileText, Stethoscope, User, Loader2 } from 'lucide-react';
 import ChatInput from '@/components/chat-interface';
 import { AppHeader } from '@/components/header';
 import { AppFooter } from '@/components/footer';
@@ -95,13 +95,13 @@ export default function Home() {
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`flex items-start gap-4 ${
+                  className={`flex items-start gap-3 ${
                     message.type === 'user' ? 'justify-end' : 'justify-start'
                   }`}
                 >
                   {message.type === 'bot' && (
-                    <div className="bg-primary/20 p-3 rounded-full">
-                      <Bot className="h-6 w-6 text-primary" />
+                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
+                      <span className="text-sm font-bold text-primary">HPY</span>
                     </div>
                   )}
                   <div
@@ -124,19 +124,18 @@ export default function Home() {
                     )}
                   </div>
                   {message.type === 'user' && (
-                    <div className="bg-slate-700 p-3 rounded-full">
-                      <User className="h-6 w-6 text-slate-300" />
+                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-slate-700 flex items-center justify-center">
+                      <User className="h-5 w-5 text-slate-300" />
                     </div>
                   )}
                 </div>
               ))}
               {isThinking && (
-                <div className="flex items-start gap-4 justify-start">
-                  <div className="bg-primary/20 p-3 rounded-full">
-                    <Bot className="h-6 w-6 text-primary" />
+                <div className="flex items-start gap-3 justify-start">
+                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
+                    <Loader2 className="h-5 w-5 animate-spin text-primary" />
                   </div>
                   <div className="p-4 rounded-xl bg-slate-800 text-slate-200 flex items-center space-x-3">
-                    <Loader2 className="h-5 w-5 animate-spin text-primary" />
                     <span className="text-sm text-slate-400">Thinking...</span>
                   </div>
                 </div>
