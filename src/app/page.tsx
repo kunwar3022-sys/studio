@@ -163,9 +163,9 @@ export default function Home() {
           <AppFooter />
         </>
       ) : (
-        <main className="flex-1 flex flex-col bg-black text-white">
+        <main className="flex-1 flex flex-col bg-slate-900 text-slate-200">
            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
-              <Button variant="ghost" onClick={handleGoBack} className="mb-4 text-white hover:bg-slate-800 hover:text-white">
+              <Button variant="ghost" onClick={handleGoBack} className="mb-4 text-slate-200 hover:bg-slate-800 hover:text-white">
                 <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
               </Button>
             </div>
@@ -174,32 +174,32 @@ export default function Home() {
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`flex items-start gap-3 ${
+                  className={`flex items-start gap-4 ${
                     message.type === 'user' ? 'justify-end' : 'justify-start'
                   }`}
                 >
                   {message.type === 'bot' && (
-                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
-                      <span className="text-sm font-bold text-primary">HPY</span>
+                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-slate-700/50 flex items-center justify-center">
+                      <span className="text-sm font-bold text-slate-100">HPY</span>
                     </div>
                   )}
                   <div
-                    className={`p-4 rounded-xl max-w-lg shadow-md ${
+                    className={`p-4 rounded-xl max-w-lg shadow-md border ${
                       message.type === 'user'
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-card text-card-foreground border'
+                        ? 'bg-sky-900/50 border-sky-800'
+                        : 'bg-slate-800 border-slate-700'
                     }`}
                   >
-                    <p className="text-sm whitespace-pre-wrap">{message.text}</p>
+                    <p className="text-sm whitespace-pre-wrap text-slate-200">{message.text}</p>
                     {message.sources && message.sources.length > 0 && (
                       <div className="mt-4 text-xs">
                         <Accordion type="single" collapsible>
-                          <AccordionItem value="item-1">
-                            <AccordionTrigger className="font-bold text-xs hover:no-underline">
+                          <AccordionItem value="item-1" className="border-slate-700">
+                            <AccordionTrigger className="font-bold text-xs hover:no-underline text-slate-300">
                               Show Sources
                             </AccordionTrigger>
                             <AccordionContent>
-                              <ul className="list-disc list-inside space-y-1 text-muted-foreground pt-2">
+                              <ul className="list-disc list-inside space-y-1 text-slate-400 pt-2">
                                 {message.sources.map((source, i) => (
                                   <li key={i}>{source}</li>
                                 ))}
@@ -211,25 +211,25 @@ export default function Home() {
                     )}
                   </div>
                   {message.type === 'user' && (
-                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-muted flex items-center justify-center">
-                      <UserIcon className="h-5 w-5 text-muted-foreground" />
+                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-slate-700/50 flex items-center justify-center">
+                      <UserIcon className="h-5 w-5 text-slate-300" />
                     </div>
                   )}
                 </div>
               ))}
               {isThinking && (
-                <div className="flex items-start gap-3 justify-start">
-                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-primary/20 flex items-center justify-center">
-                    <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                <div className="flex items-start gap-4 justify-start">
+                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-slate-700/50 flex items-center justify-center">
+                    <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
                   </div>
-                  <div className="p-4 rounded-xl bg-card text-card-foreground flex items-center space-x-3 border">
-                    <span className="text-sm text-muted-foreground">Thinking...</span>
+                  <div className="p-4 rounded-xl bg-slate-800 border-slate-700 flex items-center space-x-3">
+                    <span className="text-sm text-slate-400">Thinking...</span>
                   </div>
                 </div>
               )}
             </div>
           </div>
-          <div className="fixed bottom-0 left-0 right-0 bg-black/80 backdrop-blur-sm">
+          <div className="fixed bottom-0 left-0 right-0 bg-slate-900/80 backdrop-blur-sm">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
               <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
             </div>
@@ -244,5 +244,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
