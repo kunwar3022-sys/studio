@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react';
+import { Zap, FileText, Stethoscope } from 'lucide-react';
 import ChatInterface from '@/components/chat-interface';
 import { AppHeader } from '@/components/header';
 import { AppFooter } from '@/components/footer';
@@ -10,14 +10,17 @@ export default function Home() {
     {
       title: 'Grounded in research',
       description: 'Answers reference original papers.',
+      icon: <FileText className="h-8 w-8 text-slate-100" />,
     },
     {
       title: 'Fast & focused',
       description: 'Short, clinically relevant replies.',
+      icon: <Zap className="h-8 w-8 text-slate-100" />,
     },
     {
       title: 'Built for clinicians',
       description: 'Clear language for practical use.',
+      icon: <Stethoscope className="h-8 w-8 text-slate-100" />,
     },
   ];
 
@@ -58,15 +61,17 @@ export default function Home() {
           </section>
 
           <section id="features">
-            <div className="grid md:grid-cols-3 gap-8 text-left">
+            <div className="grid md:grid-cols-3 gap-8">
               {features.map((feature, index) => (
                 <Card
                   key={index}
-                  className="bg-slate-800 border-slate-700 hover:bg-slate-700 hover:shadow-xl transition-all duration-300"
+                  className="bg-slate-800 border-slate-700 hover:bg-slate-700 hover:shadow-2xl transition-all duration-300 text-center"
                 >
-                  <CardHeader className="flex flex-row items-center gap-4">
-                    <CheckCircle2 className="h-8 w-8 text-primary flex-shrink-0" />
-                    <CardTitle className="text-slate-100 text-lg">{feature.title}</CardTitle>
+                  <CardHeader className="items-center">
+                    <div className="p-4 bg-slate-700/50 rounded-lg mb-4">
+                      {feature.icon}
+                    </div>
+                    <CardTitle className="text-slate-100 text-lg font-bold">{feature.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-slate-300">{feature.description}</p>
