@@ -37,9 +37,23 @@ export async function askQuestion(question: string): Promise<{ answer: string; s
     }
 
     const answer = await response.text();
+    const sources: string[] = []; // Placeholder for sources if webhook provides them in future
+
+    if (user) {
+      const { error } = await supabase
+        .from('chats')
+        .insert([
+          { user_id: user.id, question, answer, sources },
+        ]);
+
+      if (error) {
+        console.error('Error saving chat to database:', error);
+        // We can decide if we want to throw an error here or just log it
+        // For now, we'll just log it and still return the answer to the user
+      }
+    }
     
-    // Since the webhook provides only text, we'll return an empty array for sources.
-    return { answer, sources: [] };
+    return { answer, sources };
 
   } catch (error) {
     console.error('Error in askQuestion server action:', error);
