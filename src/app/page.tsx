@@ -1,11 +1,20 @@
-import { Zap, FileText, Stethoscope } from 'lucide-react';
-import ChatInterface from '@/components/chat-interface';
+
+'use client';
+
+import { useState, FormEvent } from 'react';
+import { Zap, FileText, Stethoscope, Bot, User, Loader2 } from 'lucide-react';
+import ChatInput from '@/components/chat-interface';
 import { AppHeader } from '@/components/header';
 import { AppFooter } from '@/components/footer';
 import Wave from '@/components/wave';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import type { Message } from '@/lib/types';
+import { askQuestion } from '@/lib/actions';
 
 export default function Home() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [isThinking, setIsThinking] = useState(false);
+
   const features = [
     {
       title: 'Grounded in research',
@@ -24,6 +33,34 @@ export default function Home() {
     },
   ];
 
+  const handleSubmit = async (input: string) => {
+    if (!input.trim()) return;
+
+    const userMessage: Message = { id: Date.now().toString(), type: 'user', text: input };
+    setMessages((prev) => [...prev, userMessage]);
+    setIsThinking(true);
+
+    try {
+      const result = await askQuestion(input);
+      const botMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        type: 'bot',
+        text: result.answer,
+        sources: result.sources,
+      };
+      setMessages((prev) => [...prev, botMessage]);
+    } catch (error) {
+      const errorMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        type: 'bot',
+        text: 'Sorry, I encountered an error. Please try again.',
+      };
+      setMessages((prev) => [...prev, errorMessage]);
+    } finally {
+      setIsThinking(false);
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <div className="relative w-full bg-[#003049]">
@@ -41,7 +78,7 @@ export default function Home() {
                 Hey Physis delivers concise, evidence-based answers drawn from peer-reviewed medical research. Ask a question and get focused, sourced responses.
               </p>
               <div className="mt-12 w-full">
-                <ChatInterface />
+                <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
               </div>
             </div>
             <div className="absolute bottom-0 left-0 w-full h-32 overflow-hidden">
@@ -51,6 +88,64 @@ export default function Home() {
         </main>
       </div>
       
+      {messages.length > 0 && (
+        <div className="w-full bg-slate-50 py-12">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+            <div className="space-y-6">
+              {messages.map((message) => (
+                <div
+                  key={message.id}
+                  className={`flex items-start gap-4 ${
+                    message.type === 'user' ? 'justify-end' : 'justify-start'
+                  }`}
+                >
+                  {message.type === 'bot' && (
+                    <div className="bg-primary/20 p-3 rounded-full">
+                      <Bot className="h-6 w-6 text-primary" />
+                    </div>
+                  )}
+                  <div
+                    className={`p-4 rounded-xl max-w-lg shadow-md ${
+                      message.type === 'user'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-card text-card-foreground'
+                    }`}
+                  >
+                    <p className="text-sm whitespace-pre-wrap">{message.text}</p>
+                    {message.sources && message.sources.length > 0 && (
+                      <div className="mt-4 border-t border-border pt-2 text-xs">
+                        <h4 className="font-bold mb-2">Sources:</h4>
+                        <ul className="list-disc list-inside space-y-1">
+                          {message.sources.map((source, i) => (
+                            <li key={i}>{source}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                  {message.type === 'user' && (
+                    <div className="bg-muted p-3 rounded-full">
+                      <User className="h-6 w-6 text-muted-foreground" />
+                    </div>
+                  )}
+                </div>
+              ))}
+              {isThinking && (
+                <div className="flex items-start gap-4 justify-start">
+                  <div className="bg-primary/20 p-3 rounded-full">
+                    <Bot className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="p-4 rounded-xl bg-card text-card-foreground flex items-center space-x-3">
+                    <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                    <span className="text-sm text-muted-foreground">Thinking...</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className="w-full bg-slate-900 text-slate-200 py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-24">
           <section id="what-to-expect" className="text-center">
