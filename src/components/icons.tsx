@@ -1,3 +1,8 @@
+import { cn } from '@/lib/utils';
+
 export const Logo = ({ className }: { className?: string }) => (
-  <span className={className}>Hey Physis</span>
+  <div className={cn('inline-block font-headline', className)}>
+    <span className="font-normal">Hey</span>
+    <span className="font-bold">Physis</span>
+  </div>
 );
