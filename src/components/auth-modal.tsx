@@ -65,6 +65,10 @@ export default function AuthModal({
   const { toast } = useToast();
   const supabase = createClient();
 
+  useEffect(() => {
+    setActiveTab(defaultTab);
+  }, [defaultTab]);
+
   const formSchema = activeTab === 'signin' ? signInSchema : signUpSchema;
 
   const form = useForm<z.infer<typeof formSchema>>({
