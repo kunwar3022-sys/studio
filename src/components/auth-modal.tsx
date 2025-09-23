@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -37,12 +37,24 @@ interface AuthModalProps {
   defaultTab?: "signin" | "signup";
 }
 
-const formSchema = z.object({
+const signInSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
   password: z
     .string()
     .min(6, { message: "Password must be at least 6 characters." }),
 });
+
+const signUpSchema = z.object({
+  email: z.string().email({ message: "Invalid email address." }),
+  password: z
+    .string()
+    .min(6, { message: "Password must be at least 6 characters." }),
+  confirmPassword: z.string(),
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Passwords do not match.",
+  path: ["confirmPassword"],
+});
+
 
 export default function AuthModal({
   isOpen,
@@ -53,15 +65,22 @@ export default function AuthModal({
   const { toast } = useToast();
   const supabase = createClient();
 
+  const formSchema = activeTab === 'signin' ? signInSchema : signUpSchema;
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: "",
       password: "",
+      ...(activeTab === 'signup' && { confirmPassword: "" }),
     },
   });
 
-  const handleSignIn = async (values: z.infer<typeof formSchema>) => {
+  useEffect(() => {
+    form.reset();
+  }, [activeTab, form]);
+
+  const handleSignIn = async (values: z.infer<typeof signInSchema>) => {
     const { error } = await supabase.auth.signInWithPassword(values);
     if (error) {
       toast({
@@ -79,8 +98,11 @@ export default function AuthModal({
     }
   };
 
-  const handleSignUp = async (values: z.infer<typeof formSchema>) => {
-    const { error } = await supabase.auth.signUp(values);
+  const handleSignUp = async (values: z.infer<typeof signUpSchema>) => {
+    const { error } = await supabase.auth.signUp({
+      email: values.email,
+      password: values.password,
+    });
     if (error) {
       toast({
         title: "Sign-up Error",
@@ -96,8 +118,13 @@ export default function AuthModal({
     }
   };
   
-  const onSubmit =
-    activeTab === "signin" ? handleSignIn : handleSignUp;
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    if (activeTab === 'signin') {
+      handleSignIn(values as z.infer<typeof signInSchema>);
+    } else {
+      handleSignUp(values as z.infer<typeof signUpSchema>);
+    }
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -163,6 +190,21 @@ export default function AuthModal({
                   </FormItem>
                 )}
               />
+              {activeTab === 'signup' && (
+                <FormField
+                  control={form.control}
+                  name="confirmPassword"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Confirm Password</FormLabel>
+                      <FormControl>
+                        <Input type="password" placeholder="••••••••" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              )}
               <Button type="submit" className="w-full mt-4">
                 {activeTab === 'signin' ? (
                   <>
