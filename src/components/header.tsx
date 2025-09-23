@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -50,23 +51,23 @@ export function AppHeader() {
 
   return (
     <>
-      <header className="absolute top-0 left-0 right-0 z-20">
+      <header className="z-20 w-full bg-background border-b">
         <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <Logo className="text-xl text-slate-50" />
+            <Logo className="text-xl" />
             {user ? (
               <div className="flex items-center space-x-4">
-                <span className="text-sm text-slate-200 hidden sm:inline">Welcome, {user.email}</span>
-                <Button variant="ghost" onClick={handleSignOut} className="text-slate-50 hover:bg-white/10 hover:text-white">
+                <span className="text-sm text-muted-foreground hidden sm:inline">Welcome, {user.email}</span>
+                <Button variant="ghost" onClick={handleSignOut}>
                   <LogOut className="mr-2 h-4 w-4" /> Sign Out
                 </Button>
               </div>
             ) : (
               <div className="space-x-2">
-                <Button variant="ghost" onClick={() => openAuthModal('signin')} className="text-slate-50 hover:bg-white/10 hover:text-white">
+                <Button variant="ghost" onClick={() => openAuthModal('signin')}>
                   Sign In
                 </Button>
-                <Button onClick={() => openAuthModal('signup')} className="bg-white/10 text-white hover:bg-white/20">
+                <Button onClick={() => openAuthModal('signup')}>
                   Get Started
                 </Button>
               </div>
