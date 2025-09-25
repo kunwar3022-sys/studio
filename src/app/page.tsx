@@ -236,7 +236,7 @@ export default function Home() {
               <div className="h-24" />
             </div>
           </div>
-          <div className="fixed bottom-0 left-0 right-0 bg-background/80 backdrop-blur-sm">
+          <div className="fixed bottom-0 left-0 right-0" style={{ backgroundColor: '#462d23' }}>
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
               <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
             </div>
