@@ -15,6 +15,7 @@ export const Logo = ({ className }: { className?: string }) => (
         textAnchor="middle"
         fontFamily="serif"
         fontSize="80"
+        fontWeight="bold"
         fill="white"
         style={{ transform: 'translateY(5%)' }}
       >
