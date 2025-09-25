@@ -32,7 +32,7 @@ export default function ChatInput({ onSubmit, isThinking }: ChatInputProps) {
   };
 
   return (
-    <div className="bg-neutral-800 rounded-2xl w-full p-2 shadow-lg border border-neutral-700">
+    <div className="rounded-2xl w-full p-2 shadow-lg border" style={{ backgroundColor: '#353231', borderColor: '#462d23' }}>
       <form onSubmit={handleSubmit} className="relative flex items-center">
         <Textarea
           ref={textareaRef}
@@ -62,5 +62,3 @@ export default function ChatInput({ onSubmit, isThinking }: ChatInputProps) {
     </div>
   );
 }
-
-    

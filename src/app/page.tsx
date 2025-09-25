@@ -36,6 +36,9 @@ export default function Home() {
     const { data: authListener } = supabase.auth.onAuthStateChange(
       (event, session) => {
         setUser(session?.user ?? null);
+        if (session?.user) {
+          setIsAuthModalOpen(false);
+        }
         setLoading(false);
       }
     );
@@ -112,7 +115,7 @@ export default function Home() {
       
       {messages.length === 0 ? (
         <>
-          <div className="relative w-full bg-[#003049]">
+          <div className="relative w-full" style={{ backgroundColor: '#462d23' }}>
             <main className="container mx-auto px-4 sm:px-6 lg:px-8">
               <section
                 id="hero"
@@ -234,10 +237,10 @@ export default function Home() {
                   </div>
                 </div>
               )}
-              <div className="h-24" /> {/* Spacer for the fixed input */}
+              <div className="h-24" />
             </div>
           </div>
-          <div className="fixed bottom-0 left-0 right-0 bg-slate-900/80 backdrop-blur-sm">
+          <div className="fixed bottom-0 left-0 right-0 bg-background/80 backdrop-blur-sm">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
               <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
             </div>
