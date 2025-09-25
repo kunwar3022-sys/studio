@@ -136,7 +136,7 @@ export default function Home() {
             </main>
           </div>
           
-          <div className="w-full bg-slate-900 text-slate-200 py-16 md:py-24">
+          <div className="w-full text-slate-200 py-16 md:py-24" style={{ backgroundColor: '#462d23' }}>
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-24">
               <section id="what-to-expect" className="text-center">
                 <h2 className="text-3xl font-bold font-headline text-slate-50">What to expect</h2>
@@ -150,7 +150,8 @@ export default function Home() {
                   {features.map((feature, index) => (
                     <Card
                       key={index}
-                      className="bg-slate-800 border-slate-700 hover:bg-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 text-center"
+                      className="border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 text-center"
+                      style={{ backgroundColor: '#353231' }}
                     >
                       <CardHeader className="items-center">
                         <div className="p-4 bg-slate-700/50 rounded-lg mb-4">
@@ -170,7 +171,7 @@ export default function Home() {
           <AppFooter />
         </>
       ) : (
-        <main className="flex-1 flex flex-col bg-slate-900 text-slate-200">
+        <main className="flex-1 flex flex-col" style={{backgroundColor: '#1e1e1e'}}>
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
             <Button variant="ghost" onClick={handleGoBack} className="mb-4 text-slate-200 hover:bg-slate-800 hover:text-white">
               <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
