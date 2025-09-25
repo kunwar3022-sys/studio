@@ -132,9 +132,6 @@ export default function Home() {
                     <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
                   </div>
                 </div>
-                <div className="absolute bottom-0 left-0 w-full h-32 overflow-hidden">
-                   <Wave />
-                </div>
               </section>
             </main>
           </div>
