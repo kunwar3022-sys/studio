@@ -83,7 +83,7 @@ export function AppHeader() {
         <Button variant="ghost" onClick={() => openAuthModal('signin')} className="text-slate-200 hover:text-white hover:bg-slate-700">
           Sign In
         </Button>
-        <Button onClick={() => openAuthModal('signup')} className="bg-primary hover:bg-slate-700 text-white">
+        <Button onClick={() => openAuthModal('signup')} className="bg-primary text-white hover:bg-slate-700">
           Get Started
         </Button>
       </div>
@@ -95,7 +95,7 @@ export function AppHeader() {
       <header className="z-20 w-full" style={{ backgroundColor: '#462d23' }}>
         <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <Logo className="text-xl text-slate-50" />
+            <Logo className="text-xl text-slate-50 h-8" />
             {renderAuthButtons()}
           </div>
         </nav>
