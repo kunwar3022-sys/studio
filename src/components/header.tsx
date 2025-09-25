@@ -69,10 +69,11 @@ export function AppHeader() {
 
     if (user) {
       return (
-        <div className="flex items-center space-x-4">
-          <span className="text-sm text-slate-300 hidden sm:inline">Welcome, {user.email}</span>
+        <div className="flex items-center space-x-2 sm:space-x-4">
+          <span className="text-sm text-slate-300 hidden sm:inline">{user.email}</span>
           <Button variant="ghost" onClick={handleSignOut} className="text-slate-200 hover:text-white hover:bg-slate-700">
-            <LogOut className="mr-2 h-4 w-4" /> Sign Out
+            <LogOut className="mr-2 h-4 w-4" />
+            <span className="hidden sm:inline">Sign Out</span>
           </Button>
         </div>
       );
@@ -83,7 +84,7 @@ export function AppHeader() {
         <Button variant="ghost" onClick={() => openAuthModal('signin')} className="text-slate-200 hover:text-white hover:bg-slate-700">
           Sign In
         </Button>
-        <Button onClick={() => openAuthModal('signup')} className="bg-primary text-white hover:bg-slate-700">
+        <Button onClick={() => openAuthModal('signup')} className="bg-primary text-primary-foreground hover:bg-primary/90">
           Get Started
         </Button>
       </div>

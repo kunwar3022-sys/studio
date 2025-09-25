@@ -39,7 +39,7 @@ export default function ChatInput({ onSubmit, isThinking }: ChatInputProps) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask a clinical question..."
-          className="w-full bg-transparent border-none text-base text-neutral-100 placeholder-neutral-400 focus:ring-0 resize-none overflow-y-auto pr-14 pl-4 py-3"
+          className="w-full bg-transparent border-none text-base text-neutral-100 placeholder-neutral-400 focus:ring-0 resize-none overflow-y-auto pr-14 pl-4 py-3 md:text-sm"
           disabled={isThinking}
           rows={1}
           onKeyDown={(e) => {
