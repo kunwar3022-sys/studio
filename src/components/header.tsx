@@ -8,7 +8,7 @@ import { Logo } from './icons';
 import AuthModal from './auth-modal';
 import { createClient } from '@/lib/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { LogOut } from 'lucide-react';
+import { LogIn, LogOut, UserPlus } from 'lucide-react';
 
 export function AppHeader() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -72,7 +72,7 @@ export function AppHeader() {
         <div className="flex items-center space-x-2 sm:space-x-4">
           <span className="text-sm text-slate-300 hidden sm:inline">{user.email}</span>
           <Button variant="ghost" onClick={handleSignOut} className="text-slate-200 hover:text-white hover:bg-slate-700">
-            <LogOut className="mr-2 h-4 w-4" />
+            <LogOut className="h-4 w-4 sm:mr-2" />
             <span className="hidden sm:inline">Sign Out</span>
           </Button>
         </div>
@@ -82,10 +82,12 @@ export function AppHeader() {
     return (
       <div className="space-x-2">
         <Button variant="ghost" onClick={() => openAuthModal('signin')} className="text-slate-200 hover:text-white hover:bg-slate-700">
-          Sign In
+          <LogIn className="h-4 w-4 sm:mr-2" />
+          <span className="hidden sm:inline">Sign In</span>
         </Button>
         <Button onClick={() => openAuthModal('signup')} className="bg-primary text-primary-foreground hover:bg-primary/90">
-          Get Started
+          <UserPlus className="h-4 w-4 sm:mr-2" />
+          <span className="hidden sm:inline">Get Started</span>
         </Button>
       </div>
     );
