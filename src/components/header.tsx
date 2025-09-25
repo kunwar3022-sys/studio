@@ -83,7 +83,7 @@ export function AppHeader() {
         <Button variant="ghost" onClick={() => openAuthModal('signin')} className="text-slate-200 hover:text-white hover:bg-slate-700">
           Sign In
         </Button>
-        <Button onClick={() => openAuthModal('signup')} className="bg-primary hover:bg-primary/90 text-white transition-transform hover:scale-105">
+        <Button onClick={() => openAuthModal('signup')} className="bg-primary hover:bg-primary/90 text-white">
           Get Started
         </Button>
       </div>
