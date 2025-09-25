@@ -125,7 +125,7 @@ export default function Home() {
                     Evidence backed clinical answers.
                   </h1>
                   <p className="mt-6 text-lg text-slate-200 max-w-2xl mx-auto">
-                    Hey Physis delivers concise, evidence-based answers drawn from peer-reviewed medical research. Ask a question and get focused, sourced responses.
+                    Get evidence-based clinical answers drawn from peer-reviewed medical journals and research papers.
                   </p>
                   <div className="mt-12 w-full">
                     <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
