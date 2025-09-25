@@ -7,7 +7,6 @@ import { Zap, FileText, Stethoscope, User as UserIcon, Loader2, ArrowLeft } from
 import ChatInput from '@/components/chat-interface';
 import { AppHeader } from '@/components/header';
 import { AppFooter } from '@/components/footer';
-import Wave from '@/components/wave';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Message } from '@/lib/types';
 import { askQuestion } from '@/lib/actions';
@@ -171,7 +170,7 @@ export default function Home() {
           <AppFooter />
         </>
       ) : (
-        <main className="flex-1 flex flex-col" style={{backgroundColor: '#1e1e1e'}}>
+        <main className="flex-1 flex flex-col" style={{backgroundColor: '#462d23'}}>
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
             <Button variant="ghost" onClick={handleGoBack} className="mb-4 text-slate-200 hover:bg-slate-800 hover:text-white">
               <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
@@ -192,11 +191,10 @@ export default function Home() {
                     </div>
                   )}
                   <div
-                    className={`p-4 rounded-xl max-w-lg shadow-md border ${
-                      message.type === 'user'
-                        ? 'bg-sky-900/50 border-sky-800'
-                        : 'bg-slate-800 border-slate-700'
-                    }`}
+                    className={`p-4 rounded-xl max-w-lg shadow-md border border-slate-700`}
+                    style={{
+                      backgroundColor: '#353231'
+                    }}
                   >
                     <p className="text-sm whitespace-pre-wrap text-slate-200">{message.text}</p>
                     {message.sources && message.sources.length > 0 && (
