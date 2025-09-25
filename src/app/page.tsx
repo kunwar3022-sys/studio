@@ -176,7 +176,7 @@ export default function Home() {
               <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
             </Button>
           </div>
-          <div ref={chatContainerRef} className="flex-1 overflow-y-auto">
+          <div ref={chatContainerRef} className="flex-1 overflow-y-auto pb-4">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-8">
               {messages.map((message) => (
                 <div
@@ -233,10 +233,9 @@ export default function Home() {
                   </div>
                 </div>
               )}
-              <div className="h-24" />
             </div>
           </div>
-          <div className="fixed bottom-0 left-0 right-0" style={{ backgroundColor: '#462d23' }}>
+          <div className="sticky bottom-0 left-0 right-0 w-full" style={{ backgroundColor: '#462d23' }}>
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
               <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
             </div>
