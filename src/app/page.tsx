@@ -14,6 +14,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import AuthModal from '@/components/auth-modal';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/icons';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -182,7 +183,7 @@ export default function Home() {
               <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
             </Button>
           </div>
-          <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-2 sm:px-4 py-4">
+          <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4 sm:px-4 py-4">
             <div className="max-w-3xl mx-auto space-y-8 pb-4">
               {messages.map((message) => (
                 <div
@@ -249,5 +250,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
