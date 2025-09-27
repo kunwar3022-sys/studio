@@ -192,11 +192,6 @@ export default function Home() {
                     message.type === 'user' ? 'justify-end' : 'justify-start'
                   }`}
                 >
-                  {message.type === 'bot' && (
-                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-muted flex items-center justify-center">
-                      <span className="text-sm font-bold text-slate-100">HPY</span>
-                    </div>
-                  )}
                   <div
                     className={`p-4 rounded-xl max-w-lg shadow-md bg-card text-card-foreground border-border`}
                   >
@@ -231,10 +226,8 @@ export default function Home() {
               ))}
               {isThinking && (
                 <div className="flex items-start gap-2 justify-start">
-                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-muted flex items-center justify-center">
-                    <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
-                  </div>
                   <div className="p-4 rounded-xl bg-card border-border flex items-center space-x-3">
+                    <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
                     <span className="text-sm text-slate-400">Thinking...</span>
                   </div>
                 </div>
