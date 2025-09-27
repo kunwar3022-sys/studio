@@ -20,6 +20,7 @@ export default {
         body: ['"Nunito Sans"', 'sans-serif'],
         headline: ['"Nunito Sans"', 'sans-serif'],
         code: ['monospace'],
+        serif: ['serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
