@@ -129,7 +129,9 @@ export default function Home() {
                 className="relative flex flex-col items-center justify-center text-center py-20 md:py-32"
               >
                 <div className="z-10 w-full max-w-3xl mx-auto">
-                  <Logo className="w-full h-auto max-w-lg mx-auto mb-6" />
+                  <h1 className="text-4xl md:text-5xl font-bold font-headline text-slate-50 tracking-tight">
+                    Evidence backed clinical answers.
+                  </h1>
                   <p className="mt-6 text-lg text-slate-200 max-w-2xl mx-auto">
                     Get evidence-based clinical answers drawn from peer-reviewed medical journals and research papers.
                   </p>
@@ -181,7 +183,7 @@ export default function Home() {
               <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
             </Button>
           </div>
-          <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4">
+          <div ref={chatContainerRef} className="flex-1 overflow-y-auto p-4">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-8 pb-4">
               {messages.map((message) => (
                 <div
