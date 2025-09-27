@@ -129,7 +129,7 @@ export default function Home() {
                 className="relative flex flex-col items-center justify-center text-center py-20 md:py-32"
               >
                 <div className="z-10 w-full max-w-4xl mx-auto">
-                  <h1 className="text-7xl md:text-9xl font-bold font-serif text-slate-50 tracking-tight">
+                  <h1 className="text-4xl md:text-6xl font-bold font-serif text-slate-50 tracking-tight">
                     HeyPhysis
                   </h1>
                   <p className="mt-6 text-lg text-slate-200 max-w-2xl mx-auto">
