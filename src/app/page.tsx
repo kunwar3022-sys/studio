@@ -14,6 +14,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import AuthModal from '@/components/auth-modal';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
+import { Logo } from '@/components/icons';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -128,9 +129,7 @@ export default function Home() {
                 className="relative flex flex-col items-center justify-center text-center py-20 md:py-32"
               >
                 <div className="z-10 w-full max-w-3xl mx-auto">
-                  <h1 className="text-4xl md:text-5xl font-bold font-headline text-slate-50 tracking-tight">
-                    Evidence backed clinical answers.
-                  </h1>
+                  <Logo className="w-full h-auto max-w-lg mx-auto mb-6" />
                   <p className="mt-6 text-lg text-slate-200 max-w-2xl mx-auto">
                     Get evidence-based clinical answers drawn from peer-reviewed medical journals and research papers.
                   </p>
