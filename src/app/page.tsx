@@ -192,41 +192,42 @@ export default function Home() {
                     message.type === 'user' ? 'justify-end' : 'justify-start'
                   }`}
                 >
-                  <div
-                    className={`p-4 rounded-xl max-w-lg shadow-md bg-card text-card-foreground border-border`}
-                  >
-                    <p className="text-sm whitespace-pre-wrap text-slate-200">
-                      {renderFormattedText(message.text)}
-                    </p>
-                    {message.sources && message.sources.length > 0 && (
-                      <div className="mt-4 text-xs">
-                        <Accordion type="single" collapsible>
-                          <AccordionItem value="item-1" className="border-border">
-                            <AccordionTrigger className="font-bold text-xs hover:no-underline text-slate-300">
-                              Show Sources
-                            </AccordionTrigger>
-                            <AccordionContent>
-                              <ul className="list-disc list-inside space-y-1 text-slate-400 pt-2">
-                                {message.sources.map((source, i) => (
-                                  <li key={i}>{source}</li>
-                                ))}
-                              </ul>
-                            </AccordionContent>
-                          </AccordionItem>
-                        </Accordion>
-                      </div>
-                    )}
-                  </div>
-                  {message.type === 'user' && (
-                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-muted flex items-center justify-center">
-                      <UserIcon className="h-5 w-5 text-slate-300" />
+                  {message.type === 'user' ? (
+                     <div className="p-4 rounded-xl max-w-lg shadow-md bg-card text-card-foreground border-border">
+                        <p className="text-sm whitespace-pre-wrap text-slate-200">
+                          {renderFormattedText(message.text)}
+                        </p>
+                     </div>
+                  ) : (
+                    <div className="max-w-lg">
+                      <p className="text-sm whitespace-pre-wrap text-slate-200">
+                        {renderFormattedText(message.text)}
+                      </p>
+                      {message.sources && message.sources.length > 0 && (
+                        <div className="mt-4 text-xs">
+                          <Accordion type="single" collapsible>
+                            <AccordionItem value="item-1" className="border-border">
+                              <AccordionTrigger className="font-bold text-xs hover:no-underline text-slate-300">
+                                Show Sources
+                              </AccordionTrigger>
+                              <AccordionContent>
+                                <ul className="list-disc list-inside space-y-1 text-slate-400 pt-2">
+                                  {message.sources.map((source, i) => (
+                                    <li key={i}>{source}</li>
+                                  ))}
+                                </ul>
+                              </AccordionContent>
+                            </AccordionItem>
+                          </Accordion>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
               ))}
               {isThinking && (
                 <div className="flex items-start gap-2 justify-start">
-                  <div className="p-4 rounded-xl bg-card border-border flex items-center space-x-3">
+                  <div className="p-4 rounded-xl flex items-center space-x-3">
                     <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
                     <span className="text-sm text-slate-400">Thinking...</span>
                   </div>
