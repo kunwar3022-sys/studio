@@ -108,6 +108,13 @@ export default function Home() {
     setMessages([]);
   };
 
+  const renderFormattedText = (text: string) => {
+    const parts = text.split('**');
+    return parts.map((part, index) =>
+      index % 2 === 1 ? <strong key={index}>{part}</strong> : part
+    );
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <AppHeader />
@@ -170,14 +177,14 @@ export default function Home() {
           <AppFooter />
         </>
       ) : (
-        <main className="flex-1 flex flex-col" style={{backgroundColor: '#462d23'}}>
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
+        <div className="flex flex-col flex-1" style={{backgroundColor: '#462d23'}}>
+           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
             <Button variant="ghost" onClick={handleGoBack} className="mb-4 text-slate-200 hover:bg-slate-800 hover:text-white">
               <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
             </Button>
           </div>
-          <div ref={chatContainerRef} className="flex-1 overflow-y-auto">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-8 pb-4">
+          <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4">
+            <div className="container mx-auto sm:px-6 lg:px-8 max-w-3xl space-y-8 pb-4">
               {messages.map((message) => (
                 <div
                   key={message.id}
@@ -196,7 +203,9 @@ export default function Home() {
                       backgroundColor: '#353231'
                     }}
                   >
-                    <p className="text-sm whitespace-pre-wrap text-slate-200">{message.text}</p>
+                    <p className="text-sm whitespace-pre-wrap text-slate-200">
+                      {renderFormattedText(message.text)}
+                    </p>
                     {message.sources && message.sources.length > 0 && (
                       <div className="mt-4 text-xs">
                         <Accordion type="single" collapsible>
@@ -240,7 +249,7 @@ export default function Home() {
               <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
             </div>
           </div>
-        </main>
+        </div>
       )}
        <AuthModal
         isOpen={isAuthModalOpen}
