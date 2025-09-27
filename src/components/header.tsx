@@ -95,7 +95,7 @@ export function AppHeader() {
 
   return (
     <>
-      <header className="z-20 w-full" style={{ backgroundColor: '#462d23' }}>
+      <header className="z-20 w-full bg-background">
         <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
             <Logo className="text-xl text-slate-50 h-8" />

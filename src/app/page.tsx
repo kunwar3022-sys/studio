@@ -121,7 +121,7 @@ export default function Home() {
       
       {messages.length === 0 ? (
         <>
-          <div className="relative w-full" style={{ backgroundColor: '#462d23' }}>
+          <div className="relative w-full bg-background">
             <main className="container mx-auto px-4 sm:px-6 lg:px-8">
               <section
                 id="hero"
@@ -142,7 +142,7 @@ export default function Home() {
             </main>
           </div>
           
-          <div className="w-full text-slate-200 py-16 md:py-24" style={{ backgroundColor: '#462d23' }}>
+          <div className="w-full text-slate-200 py-16 md:py-24 bg-background">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-24">
               <section id="what-to-expect" className="text-center">
                 <h2 className="text-3xl font-bold font-headline text-slate-50">What to expect</h2>
@@ -156,11 +156,10 @@ export default function Home() {
                   {features.map((feature, index) => (
                     <Card
                       key={index}
-                      className="border-slate-700 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 text-center"
-                      style={{ backgroundColor: '#353231' }}
+                      className="bg-card text-card-foreground border-border hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 text-center"
                     >
                       <CardHeader className="items-center">
-                        <div className="p-4 bg-slate-700/50 rounded-lg mb-4">
+                        <div className="p-4 bg-muted rounded-lg mb-4">
                           {feature.icon}
                         </div>
                         <CardTitle className="text-slate-100 text-lg font-bold">{feature.title}</CardTitle>
@@ -177,14 +176,14 @@ export default function Home() {
           <AppFooter />
         </>
       ) : (
-        <div className="flex flex-col flex-1" style={{backgroundColor: '#462d23'}}>
+        <div className="flex flex-col flex-1 bg-background">
            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
             <Button variant="ghost" onClick={handleGoBack} className="mb-4 text-slate-200 hover:bg-slate-800 hover:text-white">
               <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
             </Button>
           </div>
           <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4">
-            <div className="container mx-auto sm:px-6 lg:px-8 max-w-3xl space-y-8 pb-4">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-8 pb-4">
               {messages.map((message) => (
                 <div
                   key={message.id}
@@ -193,15 +192,12 @@ export default function Home() {
                   }`}
                 >
                   {message.type === 'bot' && (
-                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-slate-700/50 flex items-center justify-center">
+                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-muted flex items-center justify-center">
                       <span className="text-sm font-bold text-slate-100">HPY</span>
                     </div>
                   )}
                   <div
-                    className={`p-4 rounded-xl max-w-lg shadow-md border border-slate-700`}
-                    style={{
-                      backgroundColor: '#353231'
-                    }}
+                    className={`p-4 rounded-xl max-w-lg shadow-md bg-card text-card-foreground border-border`}
                   >
                     <p className="text-sm whitespace-pre-wrap text-slate-200">
                       {renderFormattedText(message.text)}
@@ -209,7 +205,7 @@ export default function Home() {
                     {message.sources && message.sources.length > 0 && (
                       <div className="mt-4 text-xs">
                         <Accordion type="single" collapsible>
-                          <AccordionItem value="item-1" className="border-slate-700">
+                          <AccordionItem value="item-1" className="border-border">
                             <AccordionTrigger className="font-bold text-xs hover:no-underline text-slate-300">
                               Show Sources
                             </AccordionTrigger>
@@ -226,7 +222,7 @@ export default function Home() {
                     )}
                   </div>
                   {message.type === 'user' && (
-                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-slate-700/50 flex items-center justify-center">
+                    <div className="flex-shrink-0 h-10 w-10 rounded-full bg-muted flex items-center justify-center">
                       <UserIcon className="h-5 w-5 text-slate-300" />
                     </div>
                   )}
@@ -234,17 +230,17 @@ export default function Home() {
               ))}
               {isThinking && (
                 <div className="flex items-start gap-4 justify-start">
-                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-slate-700/50 flex items-center justify-center">
+                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-muted flex items-center justify-center">
                     <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-800 border-slate-700 flex items-center space-x-3">
+                  <div className="p-4 rounded-xl bg-card border-border flex items-center space-x-3">
                     <span className="text-sm text-slate-400">Thinking...</span>
                   </div>
                 </div>
               )}
             </div>
           </div>
-          <div className="sticky bottom-0 left-0 right-0 w-full" style={{ backgroundColor: '#462d23' }}>
+          <div className="sticky bottom-0 left-0 right-0 w-full bg-background">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-4">
               <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
             </div>
