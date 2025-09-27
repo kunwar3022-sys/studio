@@ -14,7 +14,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import AuthModal from '@/components/auth-modal';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
-import { Logo } from '@/components/icons';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -193,7 +192,7 @@ export default function Home() {
                   }`}
                 >
                   {message.type === 'user' ? (
-                     <div className="p-4 rounded-xl max-w-lg shadow-md bg-card text-card-foreground border-border">
+                     <div className="p-4 rounded-2xl max-w-lg shadow-md bg-card text-card-foreground border border-border">
                         <p className="text-sm whitespace-pre-wrap text-slate-200">
                           {renderFormattedText(message.text)}
                         </p>
@@ -250,3 +249,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
