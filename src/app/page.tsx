@@ -16,6 +16,7 @@ import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -189,9 +190,12 @@ export default function Home() {
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className="flex items-start gap-4 mt-6"
+                  className={cn(
+                    'flex items-start gap-4 mt-2',
+                    message.type === 'user' ? 'justify-end' : 'justify-start'
+                  )}
                 >
-                  <div className="flex-1 space-y-2">
+                  <div className="space-y-2 max-w-[75%]">
                       <div className="p-4 rounded-lg bg-card text-card-foreground">
                         <p className="text-sm whitespace-pre-wrap text-slate-200">
                             {renderFormattedText(message.text)}
