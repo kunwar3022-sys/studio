@@ -15,6 +15,7 @@ import AuthModal from '@/components/auth-modal';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/icons';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 export default function Home() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -188,21 +189,25 @@ export default function Home() {
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className="flex items-start gap-2 mt-2 justify-start"
+                  className="flex items-start gap-4 mt-6"
                 >
-                  {message.type === 'user' ? (
-                     <div className="p-4 rounded-2xl max-w-lg shadow-md bg-card text-card-foreground border border-border">
+                  <Avatar className="h-8 w-8 shrink-0">
+                    <AvatarFallback className={message.type === 'user' ? "bg-primary text-primary-foreground" : "bg-card text-card-foreground"}>
+                      {message.type === 'user' ? (
+                        <UserIcon className="h-5 w-5" />
+                      ) : (
+                        <Logo className="h-5 w-20 text-foreground" />
+                      )}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1 space-y-2">
+                      <div className="p-4 rounded-lg bg-card text-card-foreground">
                         <p className="text-sm whitespace-pre-wrap text-slate-200">
-                          {renderFormattedText(message.text)}
+                            {renderFormattedText(message.text)}
                         </p>
-                     </div>
-                  ) : (
-                    <div className="max-w-lg">
-                      <p className="text-sm whitespace-pre-wrap text-slate-200">
-                        {renderFormattedText(message.text)}
-                      </p>
-                      {message.sources && message.sources.length > 0 && (
-                        <div className="mt-4 text-xs">
+                      </div>
+                      {message.type === 'bot' && message.sources && message.sources.length > 0 && (
+                        <div className="text-xs">
                           <Accordion type="single" collapsible>
                             <AccordionItem value="item-1" className="border-border">
                               <AccordionTrigger className="font-bold text-xs hover:no-underline text-slate-300">
@@ -219,13 +224,17 @@ export default function Home() {
                           </Accordion>
                         </div>
                       )}
-                    </div>
-                  )}
+                  </div>
                 </div>
               ))}
               {isThinking && (
-                <div className="flex items-start gap-2 justify-start mt-4">
-                  <div className="p-4 rounded-xl flex items-center space-x-3">
+                <div className="flex items-start gap-4 mt-6">
+                  <Avatar className="h-8 w-8 shrink-0">
+                    <AvatarFallback className="bg-card text-card-foreground">
+                        <Logo className="h-5 w-20 text-foreground" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="p-4 rounded-lg flex items-center space-x-3 bg-card">
                     <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
                     <span className="text-sm text-slate-400">Thinking...</span>
                   </div>
