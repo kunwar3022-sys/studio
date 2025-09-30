@@ -6,6 +6,9 @@ import { Analytics } from '@vercel/analytics/react';
 export const metadata: Metadata = {
   title: 'Hey Physis | Evidence-backed clinical answers',
   description: 'Hey Physis delivers concise, evidence-based answers drawn from peer-reviewed medical research.',
+  icons: {
+    icon: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>H</text></svg>',
+  },
 };
 
 export default function RootLayout({
