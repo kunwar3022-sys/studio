@@ -184,11 +184,11 @@ export default function Home() {
             </Button>
           </div>
           <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4 sm:px-4 py-4">
-            <div className="max-w-3xl mx-auto space-y-4 pb-4">
+            <div className="max-w-3xl mx-auto space-y-0 pb-4">
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`flex items-start gap-2 ${
+                  className={`flex items-start gap-2 mt-4 ${
                     message.type === 'user' ? 'justify-end' : 'justify-start'
                   }`}
                 >
@@ -226,7 +226,7 @@ export default function Home() {
                 </div>
               ))}
               {isThinking && (
-                <div className="flex items-start gap-2 justify-start">
+                <div className="flex items-start gap-2 justify-start mt-4">
                   <div className="p-4 rounded-xl flex items-center space-x-3">
                     <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
                     <span className="text-sm text-slate-400">Thinking...</span>
