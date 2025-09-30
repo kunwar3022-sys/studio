@@ -191,15 +191,6 @@ export default function Home() {
                   key={message.id}
                   className="flex items-start gap-4 mt-6"
                 >
-                  <Avatar className="h-8 w-8 shrink-0">
-                    <AvatarFallback className={message.type === 'user' ? "bg-primary text-primary-foreground" : "bg-card text-card-foreground"}>
-                      {message.type === 'user' ? (
-                        <UserIcon className="h-5 w-5" />
-                      ) : (
-                        <Logo className="h-5 w-20 text-foreground" />
-                      )}
-                    </AvatarFallback>
-                  </Avatar>
                   <div className="flex-1 space-y-2">
                       <div className="p-4 rounded-lg bg-card text-card-foreground">
                         <p className="text-sm whitespace-pre-wrap text-slate-200">
@@ -229,11 +220,6 @@ export default function Home() {
               ))}
               {isThinking && (
                 <div className="flex items-start gap-4 mt-6">
-                  <Avatar className="h-8 w-8 shrink-0">
-                    <AvatarFallback className="bg-card text-card-foreground">
-                        <Logo className="h-5 w-20 text-foreground" />
-                    </AvatarFallback>
-                  </Avatar>
                   <div className="p-4 rounded-lg flex items-center space-x-3 bg-card">
                     <Loader2 className="h-5 w-5 animate-spin text-slate-300" />
                     <span className="text-sm text-slate-400">Thinking...</span>
