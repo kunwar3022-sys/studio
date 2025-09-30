@@ -188,9 +188,7 @@ export default function Home() {
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`flex items-start gap-2 mt-2 ${
-                    message.type === 'user' ? 'justify-end' : 'justify-start'
-                  }`}
+                  className="flex items-start gap-2 mt-2 justify-start"
                 >
                   {message.type === 'user' ? (
                      <div className="p-4 rounded-2xl max-w-lg shadow-md bg-card text-card-foreground border border-border">
