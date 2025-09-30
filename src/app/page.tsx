@@ -184,7 +184,7 @@ export default function Home() {
             </Button>
           </div>
           <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4 sm:px-4 py-4">
-            <div className="max-w-3xl mx-auto space-y-8 pb-4">
+            <div className="max-w-3xl mx-auto space-y-4 pb-4">
               {messages.map((message) => (
                 <div
                   key={message.id}
