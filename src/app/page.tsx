@@ -195,7 +195,7 @@ export default function Home() {
                     message.type === 'user' ? 'justify-end' : 'justify-start'
                   )}
                 >
-                  <div className="space-y-2 max-w-[90%]">
+                  <div className="max-w-[90%]">
                       <div className="p-4 rounded-lg bg-card text-card-foreground">
                         <p className="text-sm whitespace-pre-wrap text-slate-200">
                             {renderFormattedText(message.text)}
