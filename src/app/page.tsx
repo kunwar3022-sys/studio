@@ -191,7 +191,7 @@ export default function Home() {
                 <div
                   key={message.id}
                   className={cn(
-                    'flex items-start gap-4 mt-1',
+                    'flex items-start gap-4',
                     message.type === 'user' ? 'justify-end' : 'justify-start'
                   )}
                 >
