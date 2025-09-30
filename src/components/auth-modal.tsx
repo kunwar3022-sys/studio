@@ -136,7 +136,7 @@ export default function AuthModal({
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${location.origin}/auth/callback`,
+        redirectTo: `${window.location.origin}/auth/callback`,
       },
     });
     if (error) {
@@ -271,4 +271,3 @@ export default function AuthModal({
     </Dialog>
   );
 }
-
