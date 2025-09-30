@@ -185,13 +185,13 @@ export default function Home() {
               <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
             </Button>
           </div>
-          <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4 sm:px-4 py-4">
+          <div ref={chatContainerRef} className="flex-1 overflow-y-auto px-4 sm:px-4 py-1">
             <div className="max-w-3xl mx-auto pb-4">
               {messages.map((message) => (
                 <div
                   key={message.id}
                   className={cn(
-                    'flex items-start gap-0',
+                    'flex items-start gap-0 mb-2',
                     message.type === 'user' ? 'justify-end' : 'justify-start'
                   )}
                 >
