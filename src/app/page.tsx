@@ -175,72 +175,70 @@ export default function Home() {
 
   if (!user) {
     return (
-      <div className="flex flex-col flex-1 min-h-screen">
+      <>
         <AppHeader />
-        <div className="relative w-full bg-background flex-1 flex flex-col">
-          <main className="container mx-auto px-4 sm:px-6 lg:px-8 flex-1 flex flex-col">
-            <section
-              id="hero"
-              className="relative flex flex-col items-center justify-center text-center py-20 md:py-32"
-            >
-              <div className="z-10 w-full max-w-4xl mx-auto">
-                <h1 className="text-4xl md:text-6xl font-bold font-serif text-slate-50 tracking-tight">
-                  HeyPhysis
-                </h1>
-                <p className="mt-6 text-lg text-slate-200 max-w-2xl mx-auto">
-                  Get evidence-based clinical answers drawn from peer-reviewed medical journals and research papers.
-                </p>
-                <div className="mt-10 w-full">
-                  <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
-                </div>
-              </div>
-            </section>
-            
-            <div className="w-full text-slate-200 py-16 md:py-24 bg-background">
-              <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-24">
-                <section id="what-to-expect" className="text-center">
-                  <h2 className="text-3xl font-bold font-headline text-slate-50">What to expect</h2>
-                  <p className="mt-4 text-lg text-slate-300 max-w-3xl mx-auto">
-                    Ask a clinical question. Hey Physis searches indexed medical literature and returns a concise, sourced answer, complete with references to the original papers.
-                  </p>
-                </section>
-
-                <section id="features">
-                  <div className="grid md:grid-cols-3 gap-8">
-                    {features.map((feature, index) => (
-                      <Card
-                        key={index}
-                        className="bg-card text-card-foreground border-border hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 text-center"
-                      >
-                        <CardHeader className="items-center">
-                          <div className="p-4 bg-muted rounded-lg mb-4">
-                            {feature.icon}
-                          </div>
-                          <CardTitle className="text-slate-100 text-lg font-bold">{feature.title}</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <p className="text-sm text-slate-300">{feature.description}</p>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                </section>
+        <main className="flex-1 flex flex-col">
+          <section
+            id="hero"
+            className="relative flex flex-col items-center justify-center text-center py-20 md:py-32 flex-1"
+          >
+            <div className="z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h1 className="text-4xl md:text-6xl font-bold font-serif text-slate-50 tracking-tight">
+                HeyPhysis
+              </h1>
+              <p className="mt-6 text-lg text-slate-200 max-w-2xl mx-auto">
+                Get evidence-based clinical answers drawn from peer-reviewed medical journals and research papers.
+              </p>
+              <div className="mt-10 w-full">
+                <ChatInput onSubmit={handleSubmit} isThinking={isThinking} />
               </div>
             </div>
-          </main>
-          <AppFooter />
-        </div>
+          </section>
+          
+          <div className="w-full text-slate-200 py-16 md:py-24 bg-background">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-16 md:space-y-24">
+              <section id="what-to-expect" className="text-center">
+                <h2 className="text-3xl font-bold font-headline text-slate-50">What to expect</h2>
+                <p className="mt-4 text-lg text-slate-300 max-w-3xl mx-auto">
+                  Ask a clinical question. Hey Physis searches indexed medical literature and returns a concise, sourced answer, complete with references to the original papers.
+                </p>
+              </section>
+
+              <section id="features">
+                <div className="grid md:grid-cols-3 gap-8">
+                  {features.map((feature, index) => (
+                    <Card
+                      key={index}
+                      className="bg-card text-card-foreground border-border hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 text-center"
+                    >
+                      <CardHeader className="items-center">
+                        <div className="p-4 bg-muted rounded-lg mb-4">
+                          {feature.icon}
+                        </div>
+                        <CardTitle className="text-slate-100 text-lg font-bold">{feature.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-slate-300">{feature.description}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+        <AppFooter />
         <AuthModal
           isOpen={isAuthModalOpen}
           onClose={() => setIsAuthModalOpen(false)}
           defaultTab="signin"
         />
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
+    <div className="flex flex-1">
        <Sidebar>
         <SidebarContent className="p-0">
           <SidebarGroup className="p-2">
