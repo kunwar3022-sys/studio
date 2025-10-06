@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Analytics } from '@vercel/analytics/react';
-import { SidebarProvider } from '@/components/ui/sidebar';
 
 export const metadata: Metadata = {
   title: 'Hey Physis | Evidence-backed clinical answers',
@@ -29,14 +28,14 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
-          <div className="flex flex-col min-h-screen bg-background text-foreground">
-            {children}
-          </div>
-        </SidebarProvider>
+        <div className="flex flex-col min-h-screen bg-background text-foreground">
+          {children}
+        </div>
         <Toaster />
         <Analytics />
       </body>
     </html>
   );
 }
+
+    
