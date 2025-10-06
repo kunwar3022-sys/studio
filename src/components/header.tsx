@@ -9,6 +9,7 @@ import AuthModal from './auth-modal';
 import { createClient } from '@/lib/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { LogIn, LogOut, UserPlus } from 'lucide-react';
+import { SidebarTrigger } from './ui/sidebar';
 
 export function AppHeader() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -98,7 +99,10 @@ export function AppHeader() {
       <header className="z-20 w-full bg-background">
         <nav className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <Logo className="text-xl text-slate-50 h-8" />
+            <div className="flex items-center gap-4">
+              {user && <SidebarTrigger />}
+              <Logo className="text-xl text-slate-50 h-8" />
+            </div>
             {renderAuthButtons()}
           </div>
         </nav>
