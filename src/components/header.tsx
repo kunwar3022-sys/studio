@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -47,20 +46,12 @@ export function AppHeader() {
   };
 
   const handleSignOut = async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      toast({
-        title: "Sign-out Error",
-        description: error.message,
-        variant: "destructive",
-      });
-    } else {
-      toast({
-        title: "Success",
-        description: "You have been signed out.",
-      });
-      setUser(null);
-    }
+    await supabase.auth.signOut();
+    toast({
+      title: "Success",
+      description: "You have been signed out.",
+    });
+    setUser(null);
   };
 
   const renderAuthButtons = () => {
