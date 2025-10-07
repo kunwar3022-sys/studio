@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -30,6 +31,9 @@ export function AppHeader() {
       (event, session) => {
         setUser(session?.user ?? null);
         setLoading(false);
+        if (event === "SIGNED_IN") {
+          setIsAuthModalOpen(false);
+        }
       }
     );
 
@@ -51,7 +55,8 @@ export function AppHeader() {
       title: "Success",
       description: "You have been signed out.",
     });
-    setUser(null);
+    // Force a reload to ensure all state is cleared
+    window.location.reload();
   };
 
   const renderAuthButtons = () => {
