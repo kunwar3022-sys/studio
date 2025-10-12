@@ -42,7 +42,7 @@ export async function askQuestion(question: string): Promise<{ answer: string; s
     // If the user is logged in, save the chat to the database.
     if (user) {
       const { error } = await supabase
-        .from('chats')
+        .from('conversations')
         .insert([
           { user_id: user.id, question, answer, sources },
         ]);
