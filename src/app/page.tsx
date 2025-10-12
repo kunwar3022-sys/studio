@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, FormEvent, useEffect, useRef, useCallback } from 'react';
@@ -40,7 +39,7 @@ export default function Home() {
 
   const fetchConversations = useCallback(async (userId: string) => {
     const { data, error } = await supabase
-      .from('chats')
+      .from('conversations')
       .select('*')
       .eq('user_id', userId)
       .order('created_at', { ascending: false });
