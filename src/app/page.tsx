@@ -253,7 +253,7 @@ export default function Home() {
             <Button variant="outline" className="w-full" onClick={handleNewChat}>New Chat</Button>
           </SidebarGroup>
           <SidebarGroup className="p-2 pt-0 flex-1 overflow-y-auto">
-            <p className="text-xs text-muted-foreground font-semibold mb-2 px-2">Recent</p>
+            <p className="text-xs text-muted-foreground font-semibold mb-2 px-2">Chat History</p>
             <SidebarMenu>
               {conversations.map((convo) => (
                 <SidebarMenuItem key={convo.id}>
