@@ -19,10 +19,13 @@ import { SidebarProvider } from '@/components/ui/sidebar';
 
 type Chat = {
   id: string;
+  user_id: string;
   question: string;
   answer: string;
-  created_at: string;
   sources: string[];
+  created_at: string;
+  chat_id: string | null;
+  title: string | null;
 }
 
 export default function Home() {
