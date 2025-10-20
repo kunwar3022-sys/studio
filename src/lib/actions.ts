@@ -6,17 +6,23 @@ import { v4 as uuidv4 } from 'uuid';
 
 const WEBHOOK_URL = 'https://heyphysis.app.n8n.cloud/webhook/Chat';
 
-export async function askQuestion(question: string): Promise<{ answer: string; sources: string[] }> {
+export async function askQuestion(
+  question: string,
+  chatId: string | null
+): Promise<{ answer: string; sources: string[]; chatId: string, title: string | null }> {
   const cookieStore = cookies();
   const supabase = createClient(cookieStore);
   
   let sessionId: string;
+  const newChatId = chatId || uuidv4();
+  let title: string | null = null;
 
   const { data: { user } } = await supabase.auth.getUser();
 
   if (user) {
     sessionId = user.id;
   } else {
+    // This flow is for logged-in users, but as a fallback:
     sessionId = uuidv4();
   }
 
@@ -39,28 +45,32 @@ export async function askQuestion(question: string): Promise<{ answer: string; s
     const answer = await response.text();
     const sources: string[] = []; // The webhook returns text, so sources are empty.
 
-    // If the user is logged in, save the chat to the database.
     if (user) {
+      if (!chatId) {
+        // This is the first message of a new chat, set the title.
+        title = question;
+      }
+
       const { error } = await supabase
         .from('chats')
         .insert([
-          { user_id: user.id, question, answer, sources },
+          { user_id: user.id, question, answer, sources, chat_id: newChatId, title: title },
         ]);
 
       if (error) {
         console.error('Error saving chat to database:', error);
-        // We won't throw an error to the user, but we'll log it.
-        // The user should still get their answer.
       }
     }
     
-    return { answer, sources };
+    return { answer, sources, chatId: newChatId, title };
 
   } catch (error) {
     console.error('Error in askQuestion server action:', error);
     return {
       answer: "I'm having trouble connecting to my knowledge base right now. Please try again in a moment.",
       sources: [],
+      chatId: newChatId,
+      title: null,
     };
   }
 }

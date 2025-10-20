@@ -45,6 +45,7 @@ export default function Home() {
       .from('chats')
       .select('*')
       .eq('user_id', userId)
+      .not('title', 'is', null) // Only fetch the first message of each chat
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -132,7 +133,7 @@ export default function Home() {
     setIsThinking(true);
 
     try {
-      const result = await askQuestion(input);
+      const result = await askQuestion(input, activeChatId);
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),
         type: 'bot',
@@ -140,8 +141,13 @@ export default function Home() {
         sources: result.sources,
       };
       setMessages((prev) => [...prev, botMessage]);
+      setActiveChatId(result.chatId);
+      
       if (user) {
-        fetchChats(user.id); // Refresh history
+        // If it's a new chat, refresh the history to show the new title
+        if (!activeChatId) {
+          fetchChats(user.id); 
+        }
       }
       
     } catch (error) {
@@ -161,12 +167,26 @@ export default function Home() {
     setActiveChatId(null);
   };
 
-  const loadChat = (chat: Chat) => {
-    setActiveChatId(chat.id);
-    setMessages([
-      { id: 'user-' + chat.id, type: 'user', text: chat.question },
-      { id: 'bot-' + chat.id, type: 'bot', text: chat.answer, sources: chat.sources },
+  const loadChat = async (chat: Chat) => {
+    if (!chat.chat_id) return;
+    setActiveChatId(chat.chat_id);
+    
+    const { data, error } = await supabase
+      .from('chats')
+      .select('*')
+      .eq('chat_id', chat.chat_id)
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error('Error loading chat history:', error);
+      return;
+    }
+    
+    const loadedMessages: Message[] = data.flatMap(chatItem => [
+      { id: 'user-' + chatItem.id, type: 'user', text: chatItem.question },
+      { id: 'bot-' + chatItem.id, type: 'bot', text: chatItem.answer, sources: chatItem.sources },
     ]);
+    setMessages(loadedMessages);
   }
 
   const renderFormattedText = (text: string) => {
@@ -261,13 +281,13 @@ export default function Home() {
               {chats.map((chat) => (
                 <SidebarMenuItem key={chat.id}>
                   <SidebarMenuButton
-                    isActive={activeChatId === chat.id}
+                    isActive={activeChatId === chat.chat_id}
                     onClick={() => loadChat(chat)}
                     className="truncate"
-                    tooltip={chat.question}
+                    tooltip={chat.title || chat.question}
                   >
                     <MessageSquare />
-                    <span>{chat.question}</span>
+                    <span>{chat.title || chat.question}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
