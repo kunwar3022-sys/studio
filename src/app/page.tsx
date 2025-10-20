@@ -17,7 +17,7 @@ import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarMenu, Sideb
 import { cn } from '@/lib/utils';
 import { SidebarProvider } from '@/components/ui/sidebar';
 
-type Conversation = {
+type Chat = {
   id: string;
   question: string;
   answer: string;
@@ -31,23 +31,23 @@ export default function Home() {
   const [user, setUser] = useState<User | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
+  const [chats, setChats] = useState<Chat[]>([]);
+  const [activeChatId, setActiveChatId] = useState<string | null>(null);
   
   const supabase = createClient();
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
-  const fetchConversations = useCallback(async (userId: string) => {
+  const fetchChats = useCallback(async (userId: string) => {
     const { data, error } = await supabase
-      .from('conversations')
+      .from('chats')
       .select('*')
       .eq('user_id', userId)
       .order('created_at', { ascending: false });
 
     if (error) {
-      console.error('Error fetching conversations:', error);
+      console.error('Error fetching chats:', error);
     } else {
-      setConversations(data as Conversation[]);
+      setChats(data as Chat[]);
     }
   }, [supabase]);
 
@@ -57,7 +57,7 @@ export default function Home() {
       const currentUser = data.session?.user ?? null;
       setUser(currentUser);
       if (currentUser) {
-        fetchConversations(currentUser.id);
+        fetchChats(currentUser.id);
       }
       setLoading(false);
     };
@@ -70,13 +70,13 @@ export default function Home() {
         if (event === 'SIGNED_IN') {
           setIsAuthModalOpen(false);
           if (currentUser) {
-            fetchConversations(currentUser.id);
+            fetchChats(currentUser.id);
           }
         }
         if (event === 'SIGNED_OUT') {
-          setConversations([]);
+          setChats([]);
           setMessages([]);
-          setActiveConversationId(null);
+          setActiveChatId(null);
         }
         setLoading(false);
       }
@@ -85,7 +85,7 @@ export default function Home() {
     return () => {
       authListener.subscription.unsubscribe();
     };
-  }, [supabase.auth, fetchConversations]);
+  }, [supabase.auth, fetchChats]);
   
   useEffect(() => {
     if (chatContainerRef.current) {
@@ -113,7 +113,7 @@ export default function Home() {
   
   const handleNewChat = () => {
     setMessages([]);
-    setActiveConversationId(null);
+    setActiveChatId(null);
   }
 
   const handleSubmit = async (input: string) => {
@@ -138,7 +138,7 @@ export default function Home() {
       };
       setMessages((prev) => [...prev, botMessage]);
       if (user) {
-        fetchConversations(user.id); // Refresh history
+        fetchChats(user.id); // Refresh history
       }
       
     } catch (error) {
@@ -155,14 +155,14 @@ export default function Home() {
   
   const handleGoBack = () => {
     setMessages([]);
-    setActiveConversationId(null);
+    setActiveChatId(null);
   };
 
-  const loadConversation = (conversation: Conversation) => {
-    setActiveConversationId(conversation.id);
+  const loadChat = (chat: Chat) => {
+    setActiveChatId(chat.id);
     setMessages([
-      { id: 'user-' + conversation.id, type: 'user', text: conversation.question },
-      { id: 'bot-' + conversation.id, type: 'bot', text: conversation.answer, sources: conversation.sources },
+      { id: 'user-' + chat.id, type: 'user', text: chat.question },
+      { id: 'bot-' + chat.id, type: 'bot', text: chat.answer, sources: chat.sources },
     ]);
   }
 
@@ -255,16 +255,16 @@ export default function Home() {
           <SidebarGroup className="p-2 pt-0 flex-1 overflow-y-auto">
             <p className="text-xs text-muted-foreground font-semibold mb-2 px-2">Chat History</p>
             <SidebarMenu>
-              {conversations.map((convo) => (
-                <SidebarMenuItem key={convo.id}>
+              {chats.map((chat) => (
+                <SidebarMenuItem key={chat.id}>
                   <SidebarMenuButton
-                    isActive={activeConversationId === convo.id}
-                    onClick={() => loadConversation(convo)}
+                    isActive={activeChatId === chat.id}
+                    onClick={() => loadChat(chat)}
                     className="truncate"
-                    tooltip={convo.question}
+                    tooltip={chat.question}
                   >
                     <MessageSquare />
-                    <span>{convo.question}</span>
+                    <span>{chat.question}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
