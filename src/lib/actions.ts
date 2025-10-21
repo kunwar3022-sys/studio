@@ -32,7 +32,7 @@ export async function askQuestion(
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ question, sessionId }),
+      body: JSON.stringify({ question, sessionId, chatId: newChatId }),
     });
 
     if (!response.ok) {
