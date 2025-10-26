@@ -13,18 +13,17 @@ export async function askQuestion(
   const cookieStore = cookies();
   const supabase = createClient(cookieStore);
   
-  let sessionId: string;
   const newChatId = chatId || uuidv4();
   let title: string | null = null;
 
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (user) {
-    sessionId = user.id;
-  } else {
-    // This flow is for logged-in users, but as a fallback:
-    sessionId = uuidv4();
+  if (!user) {
+    // This should ideally not be reached if checks are done on the client
+    throw new Error('User not authenticated');
   }
+
+  const sessionId = user.id;
 
   try {
     const response = await fetch(WEBHOOK_URL, {
@@ -45,21 +44,20 @@ export async function askQuestion(
     const answer = await response.text();
     const sources: string[] = []; // The webhook returns text, so sources are empty.
 
-    if (user) {
-      if (!chatId) {
-        // This is the first message of a new chat, set the title.
-        title = question;
-      }
+    // If this is the first message of a new chat, set the title.
+    if (!chatId) {
+      title = question;
+    }
 
-      const { error } = await supabase
-        .from('chats')
-        .insert([
-          { user_id: user.id, question, answer, sources, chat_id: newChatId, title: title },
-        ]);
+    const { error } = await supabase
+      .from('chats')
+      .insert([
+        { user_id: user.id, question, answer, sources, chat_id: newChatId, title: title },
+      ]);
 
-      if (error) {
-        console.error('Error saving chat to database:', error);
-      }
+    if (error) {
+      console.error('Error saving chat to database:', error);
+      // Even if saving fails, we should still return the answer to the user.
     }
     
     return { answer, sources, chatId: newChatId, title };
@@ -73,4 +71,30 @@ export async function askQuestion(
       title: null,
     };
   }
+}
+
+export async function deleteChat(
+  chatId: string
+): Promise<{ success: boolean; error?: string }> {
+  const cookieStore = cookies();
+  const supabase = createClient(cookieStore);
+
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user) {
+    return { success: false, error: 'User not authenticated' };
+  }
+
+  const { error } = await supabase
+    .from('chats')
+    .delete()
+    .eq('user_id', user.id)
+    .eq('chat_id', chatId);
+
+  if (error) {
+    console.error('Error deleting chat:', error);
+    return { success: false, error: 'Could not delete chat.' };
+  }
+
+  return { success: true };
 }

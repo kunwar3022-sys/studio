@@ -2,20 +2,23 @@
 
 import { useState, FormEvent, useEffect, useRef, useCallback } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { Zap, FileText, Stethoscope, Loader2, ArrowLeft, MessageSquare } from 'lucide-react';
+import { Zap, FileText, Stethoscope, Loader2, ArrowLeft, MessageSquare, Trash2 } from 'lucide-react';
 import ChatInput from '@/components/chat-interface';
 import { AppHeader } from '@/components/header';
 import { AppFooter } from '@/components/footer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Message } from '@/lib/types';
-import { askQuestion } from '@/lib/actions';
+import { askQuestion, deleteChat } from '@/lib/actions';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import AuthModal from '@/components/auth-modal';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
-import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
+import { Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarMenuAction } from '@/components/ui/sidebar';
 import { cn } from '@/lib/utils';
 import { SidebarProvider } from '@/components/ui/sidebar';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { useToast } from '@/hooks/use-toast';
+
 
 type Chat = {
   id: string;
@@ -36,6 +39,10 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [chats, setChats] = useState<Chat[]>([]);
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [chatToDelete, setChatToDelete] = useState<string | null>(null);
+
+  const { toast } = useToast();
   
   const supabase = createClient();
   const chatContainerRef = useRef<HTMLDivElement>(null);
@@ -141,7 +148,9 @@ export default function Home() {
         sources: result.sources,
       };
       setMessages((prev) => [...prev, botMessage]);
-      setActiveChatId(result.chatId);
+      if (!activeChatId) {
+        setActiveChatId(result.chatId);
+      }
       
       if (user) {
         // If it's a new chat, refresh the history to show the new title
@@ -188,6 +197,39 @@ export default function Home() {
     ]);
     setMessages(loadedMessages);
   }
+
+  const confirmDeleteChat = (chatId: string | null) => {
+    if (!chatId) return;
+    setChatToDelete(chatId);
+    setIsDeleteDialogOpen(true);
+  };
+
+  const handleDeleteChat = async () => {
+    if (!chatToDelete) return;
+
+    const { success, error } = await deleteChat(chatToDelete);
+
+    if (error) {
+      toast({
+        title: 'Error deleting chat',
+        description: error,
+        variant: 'destructive',
+      });
+    } else if (success) {
+      toast({
+        title: 'Chat Deleted',
+        description: 'The conversation has been removed.',
+      });
+      setChats(chats.filter((chat) => chat.chat_id !== chatToDelete));
+      if (activeChatId === chatToDelete) {
+        setMessages([]);
+        setActiveChatId(null);
+      }
+    }
+
+    setIsDeleteDialogOpen(false);
+    setChatToDelete(null);
+  };
 
   const renderFormattedText = (text: string) => {
     const parts = text.split('**');
@@ -289,6 +331,16 @@ export default function Home() {
                     <MessageSquare />
                     <span>{chat.title || chat.question}</span>
                   </SidebarMenuButton>
+                   <SidebarMenuAction
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      confirmDeleteChat(chat.chat_id);
+                    }}
+                    showOnHover
+                    tooltip="Delete chat"
+                  >
+                    <Trash2 />
+                  </SidebarMenuAction>
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
@@ -380,6 +432,20 @@ export default function Home() {
         onClose={() => setIsAuthModalOpen(false)}
         defaultTab="signin"
       />
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete this chat history. This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteChat}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </SidebarProvider>
   );
 }
